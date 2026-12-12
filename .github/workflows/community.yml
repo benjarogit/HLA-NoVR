@@ -15,4 +15,5 @@ jobs:
       - run: find game/hlvr/scripts/vscripts -name '*.lua' -exec luac5.1 -p {} +
       - run: lua5.1 tests/hotel.lua
       - run: lua5.1 tests/train.lua
+      - run: lua5.1 tests/respirator.lua
       - run: python3 -m py_compile tools/proton-hud.py integrations/ankergames/build.py
