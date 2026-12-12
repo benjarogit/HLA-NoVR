@@ -35,7 +35,7 @@ assert(climbs==1)
 distance=60
 use()
 assert(climbs==1)
-distance,pulled,z=0,0,560
+distance,pulled,z=0,0,547
 direct()
 assert(pulled==0 and events==2,"lowered from upper landing")
 z,ladder=410,nil
