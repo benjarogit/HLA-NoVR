@@ -16,4 +16,5 @@ jobs:
       - run: lua5.1 tests/hotel.lua
       - run: lua5.1 tests/train.lua
       - run: lua5.1 tests/respirator.lua
+      - run: lua5.1 tests/health_pen.lua
       - run: python3 -m py_compile tools/proton-hud.py integrations/ankergames/build.py
