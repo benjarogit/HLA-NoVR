@@ -1,7 +1,7 @@
 local file = assert(io.open(arg[1] or "game/hlvr/scripts/vscripts/novr.lua"))
 local source = file:read("*a")
 file:close()
-local block = assert(source:match('(%-%- The chain%-link gate above the mine room.-)player:Attribute_SetIntValue%("used_gravity_gloves"'))
+local block = assert(source:match('(%-%- The chain%-link gate above the mine room.-\n        end)'))
 local use = assert(loadstring('local player = ...\n' .. block .. '\nreturn "fallback"'))
 local map, yaw, health, hit, offset, valid, pending, used
 local gate, player = {}, {}

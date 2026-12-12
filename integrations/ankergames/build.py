@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
-    "novr.lua": "cd6956c6a17914076156af020aeacd416ee90d35",
+    "novr.lua": "0812ac4e7a6f14fc4c814cb306fb015c9b6ef2cd",
     "useextra.lua": "05ebf60a50d0eb0c886f014b8b630ca459a2211c",
     "wristpockets.lua": "d86a4a8f612eb92eb80069472ba588924b361326",
 }
@@ -62,6 +62,8 @@ def build(wrapper, output):
                 raise ValueError("Missing or repeated wrapper implementation: " + key)
         if state["novr.lua"].count(b'"NoVRMineRoomGate"') != 1:
             raise ValueError("Missing or repeated Processing Plant gate callback")
+        if state["novr.lua"].count(b"5628_2901_door_frame_mesh_handle") != 1:
+            raise ValueError("Missing or repeated Distillery latch routing")
         for path in scripts.rglob("*.lua"):
             subprocess.run(["luac5.1", "-p", path], check=True)
         with tempfile.TemporaryDirectory(dir=output.parent) as stage:
