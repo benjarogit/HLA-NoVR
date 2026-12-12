@@ -14,4 +14,5 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: find game/hlvr/scripts/vscripts -name '*.lua' -exec luac5.1 -p {} +
       - run: lua5.1 tests/hotel.lua
+      - run: lua5.1 tests/train.lua
       - run: python3 -m py_compile tools/proton-hud.py integrations/ankergames/build.py
