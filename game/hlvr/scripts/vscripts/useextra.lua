@@ -826,6 +826,10 @@ end
 
 if map == "a3_distillery" then
     if name == "larry_ladder" then
+        -- The picker can also touch the folded ladder from its upper landing.
+        if player:GetOrigin().z >= 560 or player:Attribute_GetIntValue("pulled_larry_ladder", 0) ~= 0 then
+            return
+        end
         SendToConsole("ent_fire_output larry_ladder OnCompletionA")
         SendToConsole("ent_fire_output larry_ladder OnCompletionC")
         player:Attribute_SetIntValue("pulled_larry_ladder", 1)

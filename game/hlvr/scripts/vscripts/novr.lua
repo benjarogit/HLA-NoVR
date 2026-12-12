@@ -1619,9 +1619,12 @@ if GlobalSys:CommandLineCheck("-novr") then
                 ClimbLadder(462)
             end
 
-            if vlua.find(Entities:FindAllInSphere(Vector(-24, -151, 426), 5), player) then
+            if vlua.find(Entities:FindAllInSphere(Vector(-24, -151, 426), 18), player) then
                 if player:Attribute_GetIntValue("pulled_larry_ladder", 0) == 0 then
-                    DoEntFireByInstanceHandle(Entities:FindByName(nil, "larry_ladder"), "RunScriptFile", "useextra", 0, nil, nil)
+                    local ladder = Entities:FindByName(nil, "larry_ladder")
+                    if ladder then
+                        DoEntFireByInstanceHandle(ladder, "RunScriptFile", "useextra", 0, nil, nil)
+                    end
                 else
                     ClimbLadder(560)
                 end
@@ -3159,7 +3162,7 @@ if GlobalSys:CommandLineCheck("-novr") then
                 if push_direction == nil then
                     ent:SetVelocity(Vector(ent:GetForwardVector().x, ent:GetForwardVector().y, 0):Normalized() * 150)
                 else
-                    ent:SetVelocity(Vector(push_direction.z, push_direction.y, push_direction.z) * 150)
+                    ent:SetVelocity(push_direction * 150)
                 end
                 SendToConsole("+iv_duck;-iv_duck")
                 ent:Attribute_SetIntValue("disable_unstuck", 0)
