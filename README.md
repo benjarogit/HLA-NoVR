@@ -1,3 +1,13 @@
+# HLA-NoVR · Community
+
+[Deutsch](README.de.md) · [Upstream](https://github.com/HLANoVR/HLA-NoVR)
+
+Community NoVR mod for Half-Life: Alyx. Steam builds and the AnkerGames Linux adapter have separate install paths.
+
+Development preview. The instructions below this section describe the upstream project. Its downloads install upstream builds. See the [community setup](https://github.com/benjarogit/HLA-NoVR/blob/codex/develop/docs/community.md) for the development branches and compatibility checks.
+
+---
+
 # HLA-NoVR
 The easiest to use and most flexible NoVR mod for Half-Life: Alyx!
 
