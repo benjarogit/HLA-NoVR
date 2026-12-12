@@ -56,10 +56,12 @@ def build(wrapper, output):
                 raise ValueError("Repeated wrapper installation changed Lua")
             previous = state
         for key in ("trackScout", "watchDrainageWheels", "findSupplyInReach",
-                    "clearHotelElevatorPicture", "interactWithHotelControlRoom", "NoVRMineRoomGate",
+                    "clearHotelElevatorPicture", "interactWithHotelControlRoom",
                     "stationCardReader", "tryHotelHeartSocket"):
             if b"\n".join(state.values()).count(b"function " + key.encode() + b"(") != 1:
                 raise ValueError("Missing or repeated wrapper implementation: " + key)
+        if state["novr.lua"].count(b'"NoVRMineRoomGate"') != 1:
+            raise ValueError("Missing or repeated Processing Plant gate callback")
         for path in scripts.rglob("*.lua"):
             subprocess.run(["luac5.1", "-p", path], check=True)
         with tempfile.TemporaryDirectory(dir=output.parent) as stage:
