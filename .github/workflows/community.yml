@@ -22,6 +22,7 @@ jobs:
       - run: lua5.1 tests/ladder_exit.lua
       - run: lua5.1 tests/distillery.lua
       - run: lua5.1 tests/elevator.lua
+      - run: lua5.1 tests/plant_gate.lua
       - run: python3 tests/novr_manifest.py
       - run: lua5.1 tests/death_load.lua
       - run: python3 -m py_compile tools/proton-hud.py integrations/ankergames/build.py

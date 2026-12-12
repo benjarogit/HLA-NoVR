@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
-    "novr.lua": "4ee8b49b02352172a31a349b1481f812063b7532",
+    "novr.lua": "cd6956c6a17914076156af020aeacd416ee90d35",
     "useextra.lua": "05ebf60a50d0eb0c886f014b8b630ca459a2211c",
     "wristpockets.lua": "d86a4a8f612eb92eb80069472ba588924b361326",
 }
@@ -56,7 +56,7 @@ def build(wrapper, output):
                 raise ValueError("Repeated wrapper installation changed Lua")
             previous = state
         for key in ("trackScout", "watchDrainageWheels", "findSupplyInReach",
-                    "clearHotelElevatorPicture", "interactWithHotelControlRoom",
+                    "clearHotelElevatorPicture", "interactWithHotelControlRoom", "NoVRMineRoomGate",
                     "stationCardReader", "tryHotelHeartSocket"):
             if b"\n".join(state.values()).count(b"function " + key.encode() + b"(") != 1:
                 raise ValueError("Missing or repeated wrapper implementation: " + key)
