@@ -11,6 +11,22 @@ local eyetrace =
 }
 TraceLine(eyetrace)
 if eyetrace.hit then
+    -- The picker can select the sliding door behind the cabin button.
+    if name == "2_203_elev_anim_door" and eyetrace.enthit then
+        local hit = eyetrace.enthit:GetName()
+        if hit == "2_203_inside_elevator_button" or hit == "2_203_elev_button_elevator_handpose" then
+            if VectorDistance(startVector, eyetrace.pos) > cvar_getf("player_use_radius") then return end
+            local button = eyetrace.enthit
+            if hit == "2_203_elev_button_elevator_handpose" then
+                button = Entities:FindByName(nil, "2_203_inside_elevator_button")
+            end
+            if button then
+                DoEntFireByInstanceHandle(button, "RunScriptFile", "useextra", 0, nil, nil)
+            end
+            return
+        end
+    end
+
     local useRoutine = 0
     if eyetrace.enthit then
         if eyetrace.enthit:GetClassname() == "worldent" and class ~= "item_combine_tank_locker" and not vlua.find(class, "hlvr_piano") then
@@ -37,7 +53,7 @@ if eyetrace.hit then
     end
 
     -- TODO: There's gotta be a better way than to exclude some things from here
-    if eyetrace.enthit == thisEntity or vlua.find(class, "hlvr_piano") or name == "russell_entry_window" or class == "item_combine_tank_locker" or eyetrace.enthit:GetClassname() == "func_physical_button" or vlua.find(name, "socket") or vlua.find(name, "traincar_01") then
+    if eyetrace.enthit == thisEntity or vlua.find(class, "hlvr_piano") or name == "russell_entry_window" or class == "item_combine_tank_locker" or (eyetrace.enthit and eyetrace.enthit:GetClassname() == "func_physical_button") or vlua.find(name, "socket") or vlua.find(name, "traincar_01") then
         useRoutine = 1
         player:SetThink(function()
             if IsValidEntity(thisEntity) then
