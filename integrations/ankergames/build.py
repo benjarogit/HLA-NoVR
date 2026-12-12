@@ -7,11 +7,11 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-# Upstream main plus the Train Yard, respirator, vial, tutorial and ladder fixes, before overlapping changes.
-BASE = "81835e53d90f817e751a764f51238f1c6f5926b8"
+# Upstream main plus the Train Yard, respirator, vial, tutorial, ladder and death-load fixes, before overlapping changes.
+BASE = "712979f0c1a255047e8d1819bfee720bec26e1eb"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
-    "novr.lua": "9827e5179d7b9a659e53031e69ef3a6a3ce7776e",
+    "novr.lua": "4ee8b49b02352172a31a349b1481f812063b7532",
     "useextra.lua": "fc00d8a065831ac456ee756e20b1da41919115d0",
     "wristpockets.lua": "d86a4a8f612eb92eb80069472ba588924b361326",
 }
