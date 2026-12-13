@@ -529,8 +529,20 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
             if cardPosition then
                 traceTable.pos=cardPosition
             elseif traceTable.hit then -- TODO: under certain angle you still can drop item into wall
-                local model = traceTable.enthit:GetModelName()
-                if model == "models/props_combine/combine_battery/combine_battery_post.vmdl" or model == "models/props_combine/health_charger/combine_health_charger_guage.vmdl" then
+                local model = traceTable.enthit and traceTable.enthit:GetModelName()
+                local wanted
+                if model == "models/props_combine/combine_battery/combine_battery_post.vmdl" then
+                    wanted = 3
+                elseif model == "models/props_combine/health_charger/combine_health_charger_guage.vmdl" then
+                    wanted = 5
+                end
+                if wanted then
+                    -- Prefer the matching item, preserving normal priority for other uses.
+                    local match = GetPocketSlotToUse(slot1ItemId, slot2ItemId, wanted)
+                    if match ~= 0 then
+                        pocketSlotId = match
+                        itemTypeId = wanted
+                    end
                     print("[WristPockets] Tried to insert item.")
                     traceTable.pos = traceTable.pos - (traceTable.pos - player:EyePosition()):Normalized() * 5
                 else
@@ -546,6 +558,7 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                 -- if entName ~= "" and not Storage:LoadBoolean("pocketslots_slot" .. pocketSlotId .. "_keepacrossmaps") then
                 if entName ~= "" and keepItemInstance then
                     ent = Entities:FindByName(nil, entName)
+                    if not IsValidEntity(ent) then return end
                     ent:EnableMotion() -- put item back from void, solution by FrostEpex
                     ent:SetOrigin(traceTable.pos)
                     ent:SetAngles(0,player_ang.y,0)
@@ -583,6 +596,7 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                 end
             else -- generic object
                 ent = SpawnEntityFromTableSynchronous(itemsClasses[itemTypeId], {["origin"]= traceTable.pos.x .. " " .. traceTable.pos.y .. " " .. traceTable.pos.z, ["angles"]= player_ang })
+                if not IsValidEntity(ent) then return end
             end
 
             player:Attribute_SetIntValue("pocketslots_slot" .. pocketSlotId .. "" , 0)

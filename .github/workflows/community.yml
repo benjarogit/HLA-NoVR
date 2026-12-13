@@ -18,6 +18,7 @@ jobs:
       - run: lua5.1 tests/train_hatch.lua
       - run: lua5.1 tests/respirator.lua
       - run: lua5.1 tests/health_pen.lua
+      - run: lua5.1 tests/pocket_drop.lua
       - run: lua5.1 tests/station_vial.lua
       - run: lua5.1 tests/tutorial_keys.lua
       - run: lua5.1 tests/ladder_exit.lua
