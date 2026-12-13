@@ -13,7 +13,7 @@ BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 OWNED = {
     "novr.lua": "0812ac4e7a6f14fc4c814cb306fb015c9b6ef2cd",
     "useextra.lua": "05ebf60a50d0eb0c886f014b8b630ca459a2211c",
-    "wristpockets.lua": "d86a4a8f612eb92eb80069472ba588924b361326",
+    "wristpockets.lua": "8e87eb2dab38b66754cbd6ce125527a63b491c0d",
 }
 LUA = "game/hlvr/scripts/vscripts/"
 
@@ -64,6 +64,13 @@ def build(wrapper, output):
             raise ValueError("Missing or repeated Processing Plant gate callback")
         if state["novr.lua"].count(b"5628_2901_door_frame_mesh_handle") != 1:
             raise ValueError("Missing or repeated Distillery latch routing")
+        # Apply only the reviewed pocket delta over the wrapper's card and heart hooks.
+        # Fail before packaging if the two implementations diverge at those lines.
+        pocket = scripts / "wristpockets.lua"
+        before = Path(work) / "pocket-before.lua"
+        before.write_bytes(git("cat-file", "blob", "d86a4a8f612eb92eb80069472ba588924b361326"))
+        combined = git("merge-file", "-p", str(pocket), str(before), str(ROOT / LUA / pocket.name))
+        pocket.write_bytes(combined)
         for path in scripts.rglob("*.lua"):
             subprocess.run(["luac5.1", "-p", path], check=True)
         with tempfile.TemporaryDirectory(dir=output.parent) as stage:
