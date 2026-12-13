@@ -13,8 +13,14 @@ TraceLine(eyetrace)
 -- The Train Yard port can win the picker, but the hatch owns the one-shot action.
 if eyetrace.hit and name == "traincar_01_hackplug" and GetMapName() == "a2_train_yard" then
     local hit = eyetrace.enthit and eyetrace.enthit:GetName()
-    if (hit == name or hit == "traincar_01_hatch")
-        and VectorDistance(startVector, eyetrace.pos) <= cvar_getf("player_use_radius") then
+    local radius = cvar_getf("player_use_radius")
+    -- The non-solid plug sits on world geometry. A trace aimed at its center
+    -- can therefore hit the train skin even when the picker selected the plug.
+    local onPanel = eyetrace.enthit and eyetrace.enthit:GetClassname() == "worldent"
+        and VectorDistance(eyetrace.pos, thisEntity:GetCenter()) <= 4
+        and VectorDistance(startVector, thisEntity:GetCenter()) <= radius
+    if (hit == name or hit == "traincar_01_hatch" or onPanel)
+        and VectorDistance(startVector, eyetrace.pos) <= radius then
         local hatch = Entities:FindByName(nil, "traincar_01_hatch")
         if hatch and hatch:Attribute_GetIntValue("used", 0) == 0 then
             DoEntFireByInstanceHandle(hatch, "RunScriptFile", "useextra", 0, nil, nil)

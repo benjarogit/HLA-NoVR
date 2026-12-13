@@ -12,6 +12,9 @@ local function entity(id, kind)
 end
 local hatch = entity("traincar_01_hatch", "prop_dynamic")
 local port = entity("traincar_01_hackplug", "info_hlvr_holo_hacking_plug")
+local world = entity("", "worldent")
+local portCenter = 31
+function port:GetCenter() return portCenter end
 local wall = entity("other", "prop_static")
 local map, hit, distance, available, sent, successes
 local player = {EyePosition=function() return 0 end, GetAngles=function() return 0 end,
@@ -45,6 +48,14 @@ local function run(picker, target, expected, radius)
     assert(sent==expected, "unexpected recipient for " .. picker:GetName() .. " / " .. target:GetName())
 end
 map,available,successes="a2_train_yard",hatch,0
+run(port,world,hatch,30.6)
+assert(successes==1)
+run(port,world,nil,20)
+portCenter=41
+run(port,world,nil,39)
+portCenter=31
+hatch.used,successes=0,0
+run(port,world,nil,24)
 run(port,port,hatch,40)
 assert(successes==1)
 run(port,port,nil)
