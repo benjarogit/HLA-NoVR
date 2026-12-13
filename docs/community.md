@@ -27,6 +27,12 @@ The launcher looks for a matching launcher binary and SHA-256 digest in the fork
 
 The adapter rebuilds three overlapping Lua files from the pinned upstream baseline using the wrapper's implementations. It checks the reviewed fork revisions, the resulting interaction functions, repeat installation and Lua syntax. Other mod files come from the fork. The core mod has no AnkerGames runtime dependency.
 
+## Use only the engine console shortcut
+
+If you already open the console with the engine shortcut, set `CONSOLE = ""` in `game/hlvr/scripts/vscripts/bindings.lua` before starting NoVR. The default is `"C"`. An empty value stops NoVR from assigning an extra console key.
+
+Existing saved bindings stay in place. If `bind C` in the console still reports `+toggleconsole` and you want to remove it, run `unbind C` and then `writekeybindings`. Check the current assignment first to avoid removing another action.
+
 ## Maintenance
 
 Keep main stable. Fast-forward codex/upstream from HLANoVR/main and merge into codex/develop for testing. Start individual upstream fixes from the clean baseline. Keep wrapper configuration, distribution settings and packaging out of upstream PRs. Verify fresh install, upgrade, map load and a copied save before promotion.

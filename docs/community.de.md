@@ -27,6 +27,12 @@ Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdate
 
 Der Adapter erzeugt drei überlappende Lua-Dateien aus der festgelegten Originalversion mit den Implementierungen des Wrappers. Er prüft die freigegebenen Dateistände, die Interaktionsfunktionen, die Wiederholbarkeit und die Lua-Syntax. Die übrigen Mod-Dateien stammen aus dem Fork. Die Kern-Mod läuft unabhängig von AnkerGames.
 
+## Nur die Konsolentaste des Spiels verwenden
+
+Wenn du die Konsole schon über das Spiel öffnen kannst, setze vor dem Start in `game/hlvr/scripts/vscripts/bindings.lua` den Eintrag `CONSOLE = ""`. Standardmäßig ist `"C"` eingestellt. Bei einem leeren Wert legt NoVR keine zusätzliche Konsolentaste fest.
+
+Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, welche Funktion auf C liegt. Wenn dort noch `+toggleconsole` steht und du diese Belegung entfernen möchtest, führe `unbind C` und danach `writekeybindings` aus.
+
 ## Pflege
 
 main bleibt stabil. codex/upstream per Fast-Forward aus HLANoVR/main aktualisieren und die Änderungen in codex/develop testen. Einzelne allgemeine Fixes vom sauberen Originalstand abzweigen. Wrapper-Konfiguration, Vertriebsdetails und Paketbau bleiben außerhalb der Upstream-PRs. Vor einer Freigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
