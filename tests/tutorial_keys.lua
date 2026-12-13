@@ -1,14 +1,14 @@
 local f = assert(io.open(arg[1] or "game/hlvr/scripts/vscripts/novr.lua"))
 local source = f:read("*a")
 f:close()
-local prompts = source:match("(local function tutorialHint.-)function ShowInteractTutorial") or ""
+local prompts = assert(source:match("(local function tutorialHint.-)function ShowInteractTutorial"))
 local actor = {
     Attribute_GetIntValue = function() return 0 end,
     Attribute_SetIntValue = function() end,
     SetThink = function(_, fn) assert(fn() == 10) end
 }
 Entities = {GetLocalPlayer = function() return actor end}
-local function run(name)
+local function run(name, expectedFallback)
     local cb = assert(source:match("(function Show" .. name .. "Tutorial%(%).-\n    end)"))
     local text, sound, fallback, display, cleanup
     function SpawnEntityFromTableSynchronous(class, props)
@@ -28,7 +28,11 @@ local function run(name)
     end
     assert(loadstring(prompts .. cb .. "\nShow" .. name .. "Tutorial()"))()
     assert(sound)
-    if failSpawn or INTERACT == "e" then assert(fallback == "ent_fire text_ladder ShowMessage"); return end
+    if expectedFallback then
+        assert(fallback == "ent_fire " .. expectedFallback .. " ShowMessage")
+        assert(not text and not display)
+        return
+    end
     assert(text and display and cleanup and not fallback, name .. " still uses a fixed hint")
     return text
 end
@@ -44,8 +48,15 @@ assert(run("BreakBoards"):find("[MOUSE4]",1,true))
 assert(run("HoldInteract"):find("[MOUSE4]",1,true))
 assert(run("CoverMouth"):find("[MOUSE5]",1,true))
 INTERACT = "e"
-run("Ladder")
+run("Ladder", "text_ladder")
 INTERACT = "mouse4"
+QUICK_SAVE, QUICK_LOAD, MAIN_MENU = "f5", "F9", "m"
+run("QuickSave", "text_quicksave_tutorial")
+QUICK_LOAD = "f6"
+assert(run("QuickSave") == "[F5] Save, [F6] Load, [M] Main Menu")
+QUICK_SAVE, QUICK_LOAD, MAIN_MENU = "mouse4", "F9", "home"
+assert(run("QuickSave") == "[MOUSE4] Save, [F9] Load, [HOME] Main Menu")
 failSpawn = true
-run("Ladder")
+run("QuickSave", "text_quicksave_tutorial")
+run("Ladder", "text_ladder")
 print("Tutorial key checks passed")
