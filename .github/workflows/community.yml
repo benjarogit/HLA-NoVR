@@ -15,6 +15,7 @@ jobs:
       - run: find game/hlvr/scripts/vscripts -name '*.lua' -exec luac5.1 -p {} +
       - run: lua5.1 tests/hotel.lua
       - run: lua5.1 tests/train.lua
+      - run: lua5.1 tests/train_hatch.lua
       - run: lua5.1 tests/respirator.lua
       - run: lua5.1 tests/health_pen.lua
       - run: lua5.1 tests/station_vial.lua

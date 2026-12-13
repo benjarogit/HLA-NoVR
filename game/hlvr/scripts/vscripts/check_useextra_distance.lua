@@ -10,6 +10,19 @@ local eyetrace =
     mask = -1
 }
 TraceLine(eyetrace)
+-- The Train Yard port can win the picker, but the hatch owns the one-shot action.
+if eyetrace.hit and name == "traincar_01_hackplug" and GetMapName() == "a2_train_yard" then
+    local hit = eyetrace.enthit and eyetrace.enthit:GetName()
+    if (hit == name or hit == "traincar_01_hatch")
+        and VectorDistance(startVector, eyetrace.pos) <= cvar_getf("player_use_radius") then
+        local hatch = Entities:FindByName(nil, "traincar_01_hatch")
+        if hatch and hatch:Attribute_GetIntValue("used", 0) == 0 then
+            DoEntFireByInstanceHandle(hatch, "RunScriptFile", "useextra", 0, nil, nil)
+        end
+    end
+    return
+end
+
 if eyetrace.hit then
     -- The picker can select the sliding door behind the cabin button.
     if name == "2_203_elev_anim_door" and eyetrace.enthit then
