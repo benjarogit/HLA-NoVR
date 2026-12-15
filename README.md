@@ -2,15 +2,15 @@
 
 [Deutsch](README.de.md) · [Upstream](https://github.com/HLANoVR/HLA-NoVR)
 
-**Community preview** · [Development branch](https://github.com/benjarogit/HLA-NoVR/tree/codex/develop) · [Steam setup](https://github.com/benjarogit/HLA-NoVR/blob/codex/develop/docs/community.md) · [AnkerGames Linux v20](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/en/games/half-life-alyx.md)
+**Community preview** · [Development branch](https://github.com/benjarogit/HLA-NoVR/tree/codex/develop) · [Steam setup](https://github.com/benjarogit/HLA-NoVR/blob/main/docs/community.md) · [AnkerGames Linux v20](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/en/games/half-life-alyx.md)
 
 Door handles now select their own door when two hinges are close together. The Water Tower transition clears the hoist effect before loading the Parking Garage. Players confirmed both changes on Linux with the AnkerGames integration.
 
-Community changes are on `codex/develop`. The game files on `main` follow upstream. Linux v20 is a separate wrapper release. Windows testing of the combined fork is pending.
+Use `main` for verified community changes. New work stays on `codex/develop` until checked. Linux v20 is a separate wrapper release. Windows testing of the combined fork is pending.
 
-[Upstream issues](https://github.com/HLANoVR/HLA-NoVR/issues) · [Pull requests](https://github.com/HLANoVR/HLA-NoVR/pulls) · [Workshop support and community reports](https://github.com/benjarogit/HLA-NoVR/blob/codex/develop/docs/community.md#workshop)
+[Upstream issues](https://github.com/HLANoVR/HLA-NoVR/issues) · [Pull requests](https://github.com/HLANoVR/HLA-NoVR/pulls) · [Workshop support and community reports](https://github.com/benjarogit/HLA-NoVR/blob/main/docs/community.md#workshop)
 
-The original instructions below link to upstream downloads.
+The original instructions below refer to upstream.
 
 ---
 

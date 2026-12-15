@@ -1,0 +1,20 @@
+name: Community checks
+on:
+  push:
+    branches: [main, codex/develop]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: find game/hlvr/scripts/vscripts -name '*.lua' -exec luac5.1 -p {} +
+      - run: |
+          for test in tests/*.lua; do
+            lua5.1 "$test" || exit 1
+          done
+      - run: python3 -m py_compile tools/proton-hud.py
