@@ -6,14 +6,26 @@ Dieser unabhängige Fork ist in Entwicklung. Es gibt noch keine freigegebene Com
 
 | Installation | Startweg |
 | --- | --- |
-| Steam unter Windows oder Linux | [Community-Launcher](https://github.com/benjarogit/HLA-NoVR-Launcher/tree/codex/develop) mit passendem [Helper](https://github.com/benjarogit/HLA-NoVR-Launcher-Helper/tree/codex/develop) |
+| Steam unter Windows oder Linux | [Community-Launcher](https://github.com/benjarogit/HLA-NoVR-Launcher/tree/main) mit passendem [Helper](https://github.com/benjarogit/HLA-NoVR-Launcher-Helper/tree/main) |
 | Steam Deck | Standardmenü verwenden. Die Auswahl steam_deck lädt main mit aktiviertem Standardmenü. |
 | AnkerGames unter Linux | Separater Adapter und vorhandener AnkerGames-Starter |
+
+## Branches und Downloads
+
+| Was du suchst | Wo du es findest |
+| --- | --- |
+| Geprüfte Änderungen an der Mod | Der Community-Launcher lädt die Mod aus `main`. |
+| Launcher und passender Helper | [Launcher-Releases](https://github.com/benjarogit/HLA-NoVR-Launcher/releases). Solange dort kein Paket steht, gilt die Bauanleitung unten. |
+| AnkerGames unter Linux | [Eigenständiges v20-Paket](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/releases/tag/alyx-linux-v20) |
+| Neue Änderungen im Test | `codex/develop` |
+| Unverändertes Original | `codex/upstream` |
+
+Weitere Branches dienen einzelnen Pull Requests. Du musst sie weder auswählen noch selbst zusammenführen.
 
 ## Steam-Testversion
 
 1. Helper mit CMake und Launcher mit Godot 4.4.1 bauen. HLA-NoVR-Launcher-Helper-Linux oder HLA-NoVR-Launcher-Helper.exe neben den Launcher legen. Ohne Helper wird das Standardmenü verwendet.
-2. Launchersprache auswählen. Falls die Erkennung fehlschlägt, den Steam-Spielordner wählen. Für Tests codex/develop verwenden. Auf main liegt noch die Originalversion.
+2. Launchersprache auswählen. Falls die Erkennung fehlschlägt, den Steam-Spielordner wählen. Für die Community-Version `main` auswählen. Auf `codex/develop` liegen zusätzliche Änderungen zur Prüfung.
 3. Play wählen. Für Tests eine separate Kopie der Konfiguration behalten. Das Installationsprogramm überspringt vorhandene Tastenbelegungen und ignoriert Dateien außerhalb der Mod-Pfade.
 
 Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdatei und ihrer SHA-256-Prüfsumme. Die Mod kommt aus dem gewählten Branch. Eine Änderung von version.lua löst die Neuinstallation aus. Der vollständige Update-Test setzt ein veröffentlichtes Release voraus.
@@ -62,4 +74,4 @@ Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, we
 
 ## Pflege
 
-main bleibt stabil. codex/upstream per Fast-Forward aus HLANoVR/main aktualisieren und die Änderungen in codex/develop testen. Einzelne allgemeine Fixes vom sauberen Originalstand abzweigen. Wrapper-Konfiguration, Vertriebsdetails und Paketbau bleiben außerhalb der Upstream-PRs. Vor einer Freigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
+Geprüfte Fixes unabhängig vom Release-Termin auf `main` übernehmen. codex/upstream per Fast-Forward aus HLANoVR/main aktualisieren und die Änderungen in codex/develop testen. Einzelne allgemeine Fixes vom sauberen Originalstand abzweigen. Wrapper-Konfiguration, Vertriebsdetails und Paketbau bleiben außerhalb der Upstream-PRs. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.

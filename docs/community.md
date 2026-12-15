@@ -6,14 +6,26 @@ This independent fork is in development. No community release has been approved.
 
 | Installation | Start path |
 | --- | --- |
-| Steam on Windows or Linux | [Community launcher](https://github.com/benjarogit/HLA-NoVR-Launcher/tree/codex/develop) with a matching [helper](https://github.com/benjarogit/HLA-NoVR-Launcher-Helper/tree/codex/develop) |
+| Steam on Windows or Linux | [Community launcher](https://github.com/benjarogit/HLA-NoVR-Launcher/tree/main) with a matching [helper](https://github.com/benjarogit/HLA-NoVR-Launcher-Helper/tree/main) |
 | Steam Deck | Use the default menu. The launcher maps the steam_deck selection to main with the default menu enabled. |
 | AnkerGames Linux | Use the dedicated adapter below and the existing AnkerGames starter. |
+
+## Branches and downloads
+
+| What you need | Where to find it |
+| --- | --- |
+| Verified mod changes | The community launcher downloads the mod from `main`. |
+| Launcher and matching helper | [Launcher releases](https://github.com/benjarogit/HLA-NoVR-Launcher/releases). Until a package is available, use the build instructions below. |
+| AnkerGames on Linux | [Separate v20 package](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/releases/tag/alyx-linux-v20) |
+| Changes under test | `codex/develop` |
+| Original upstream snapshot | `codex/upstream` |
+
+Other branches support individual pull requests. Players can ignore them.
 
 ## Steam development setup
 
 1. Build the helper with CMake and the launcher with Godot 4.4.1. Put HLA-NoVR-Launcher-Helper-Linux or HLA-NoVR-Launcher-Helper.exe alongside the launcher. Without it the default menu is used.
-2. Select the launcher language. Choose the Steam game directory if detection fails. Use codex/develop for testing. The main branch still contains the original build.
+2. Select the launcher language. Choose the Steam game directory if detection fails. Choose `main` for the community build, or `codex/develop` to test pending changes.
 3. Choose Play. Keep a separate copy of the game configuration for tests. The installer skips existing bindings and ignores files outside the mod paths.
 
 The launcher looks for a matching launcher binary and SHA-256 digest in the fork's latest release. Mod downloads use the selected branch. A change to version.lua triggers reinstallation. End-to-end updates require a published release.
@@ -62,4 +74,4 @@ Existing saved bindings stay in place. If `bind C` in the console still reports 
 
 ## Maintenance
 
-Keep main stable. Fast-forward codex/upstream from HLANoVR/main and merge into codex/develop for testing. Start individual upstream fixes from the clean baseline. Keep wrapper configuration, distribution settings and packaging out of upstream PRs. Verify fresh install, upgrade, map load and a copied save before promotion.
+Promote verified fixes to `main` independently of release dates. Fast-forward codex/upstream from HLANoVR/main and merge into codex/develop for testing. Start individual upstream fixes from the clean baseline. Keep wrapper configuration, distribution settings and packaging out of upstream PRs. Before a packaged release, verify a fresh install, an upgrade, a map load and a copied save.
