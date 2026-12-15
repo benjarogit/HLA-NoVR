@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
-    "novr.lua": "84beec4ce2595f68fd8ca13a0cbf8746e0ea8072",
+    "novr.lua": "cfdd458d1bc42235aa48f6a4a85922dc9a15ac98",
     "useextra.lua": "05ebf60a50d0eb0c886f014b8b630ca459a2211c",
     "wristpockets.lua": "8e87eb2dab38b66754cbd6ce125527a63b491c0d",
 }
@@ -71,8 +71,36 @@ def build(wrapper, output):
         }.items():
             target = scripts / name
             before = Path(work) / ("before-" + name)
-            before.write_bytes(git("cat-file", "blob", old_blob))
+            base = git("cat-file", "blob", old_blob)
+            if name == "novr.lua" and b"function retireCablePart(" in target.read_bytes():
+                # Treat identical cleanup as shared context. Preserve the wrapper
+                # marker so reinstalling the helper cannot add another callback.
+                hook = b"    changelevel_ev = ListenToGameEvent('change_level_activated', function(info)\n"
+                end = b'        SendToConsole("r_drawvgui 0")'
+                fork = (ROOT / LUA / name).read_bytes()
+                cleanup = fork.split(hook, 1)[1].split(end, 1)[0]
+                if (base.count(hook + end) != 1 or not cleanup or
+                        target.read_bytes().count(cleanup) != 1):
+                    raise ValueError("Review divergent Water Tower cleanup")
+                base = base.replace(hook + end, hook + cleanup + end)
+            managed = b'        if ANKER_DISABLED_CONSOLE ~= "1" then'
+            optional = b'        if type(CONSOLE) == "string" and CONSOLE:find("%S") then'
+            transfer = name == "novr.lua" and managed in target.read_bytes()
+            if transfer:
+                # Both implementations guard the same two binds. Merge the
+                # shared check first, then retain the launcher's opt-out too.
+                data = target.read_bytes()
+                if data.count(managed) != 2 or optional in data:
+                    raise ValueError("Review managed console binding changes")
+                target.write_bytes(data.replace(managed, optional))
+            before.write_bytes(base)
             combined = git("merge-file", "-p", str(target), str(before), str(ROOT / LUA / name))
+            if name == "novr.lua" and combined.count(b"function retireCablePart(") != 1:
+                raise ValueError("Missing or repeated Water Tower cleanup")
+            if transfer:
+                if combined.count(optional) != 2:
+                    raise ValueError("Missing or repeated optional console check")
+                combined = combined.replace(optional, managed.removesuffix(b"then") + b"and " + optional.removeprefix(b"        if "))
             target.write_bytes(combined)
         for path in scripts.rglob("*.lua"):
             subprocess.run(["luac5.1", "-p", path], check=True)
