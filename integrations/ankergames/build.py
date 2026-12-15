@@ -12,7 +12,7 @@ BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
     "novr.lua": "79ebd1f4b04ff482bff505abe99675ec8177a35b",
-    "useextra.lua": "bf49ee948192da24cc4bf6f651a62f3a0a16b5d6",
+    "useextra.lua": "2ab062ea2213060b7bc3a7d6018a0a4b5f497981",
     "wristpockets.lua": "8e87eb2dab38b66754cbd6ce125527a63b491c0d",
 }
 LUA = "game/hlvr/scripts/vscripts/"
@@ -66,6 +66,7 @@ def build(wrapper, output):
             raise ValueError("Missing or repeated Distillery latch routing")
         # Apply reviewed deltas only. A merge conflict aborts the build.
         for name, old_blob in {
+            "useextra.lua": "bf49ee948192da24cc4bf6f651a62f3a0a16b5d6",
             "wristpockets.lua": "d86a4a8f612eb92eb80069472ba588924b361326",
             "novr.lua": "0812ac4e7a6f14fc4c814cb306fb015c9b6ef2cd",
         }.items():
