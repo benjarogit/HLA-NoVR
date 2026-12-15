@@ -1412,6 +1412,17 @@ if GlobalSys:CommandLineCheck("-novr") then
         local player = Entities:GetLocalPlayer()
         if not player or player:GetHealth() <= 0 then return end
 
+        -- Use the map's own credits transition, including its post-credits sequence.
+        if GetMapName() == "a5_ending" and IsValidEntity(Entities:FindByName(nil, "credits_panel_middle")) then
+            local skip = Entities:FindByName(nil, "@relay_credits_skip")
+            if IsValidEntity(skip) and skip:GetClassname() == "logic_relay" then
+                if skip:Attribute_GetIntValue("novr_skip_requested", 0) == 0 then
+                    skip:Attribute_SetIntValue("novr_skip_requested", 1)
+                    DoEntFireByInstanceHandle(skip, "Trigger", "", 0, player, player)
+                end
+                return
+            end
+        end
         local map = GetMapName()
         if map == "a1_intro_world_2" and tryScoutInteraction(player) then return end
         if map == "a2_drainage" and
@@ -1805,7 +1816,7 @@ if GlobalSys:CommandLineCheck("-novr") then
             end
             SendToConsole("bind " .. PRIMARY_ATTACK .. " +use")
             SendToConsole("bind " .. CROUCH .. " \"\"")
-            SendToConsole("bind PAUSE main_menu_exec")
+            SendToConsole(DEFAULT_MENU and "bind PAUSE pause" or "bind PAUSE main_menu_exec")
             if not loading_save_file then
                 SendToConsole("ent_fire player_speedmod ModifySpeed 0")
                 SendToConsole("setpos 0 -6154 6.473839")
@@ -1838,7 +1849,7 @@ if GlobalSys:CommandLineCheck("-novr") then
         else
             SendToConsole("binddefaults")
             SendToConsole("unbind TAB")
-            SendToConsole("bind PAUSE main_menu_exec")
+            SendToConsole(DEFAULT_MENU and "bind PAUSE pause" or "bind PAUSE main_menu_exec")
             print("[GameMenu] pause_menu_mode")
             Entities:GetLocalPlayer():SetThink(function()
                 SendToConsole("gameui_allowescape;gameui_preventescapetoshow;gameui_hide")
