@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
-    "novr.lua": "cfdd458d1bc42235aa48f6a4a85922dc9a15ac98",
-    "useextra.lua": "05ebf60a50d0eb0c886f014b8b630ca459a2211c",
+    "novr.lua": "79ebd1f4b04ff482bff505abe99675ec8177a35b",
+    "useextra.lua": "bf49ee948192da24cc4bf6f651a62f3a0a16b5d6",
     "wristpockets.lua": "8e87eb2dab38b66754cbd6ce125527a63b491c0d",
 }
 LUA = "game/hlvr/scripts/vscripts/"
@@ -87,14 +87,34 @@ def build(wrapper, output):
             optional = b'        if type(CONSOLE) == "string" and CONSOLE:find("%S") then'
             transfer = name == "novr.lua" and managed in target.read_bytes()
             if transfer:
-                # Both implementations guard the same two binds. Merge the
-                # shared check first, then retain the launcher's opt-out too.
+                # Both versions now wrap these two lines. Use the reviewed
+                # fork guard as common context even when adjacent binds changed.
                 data = target.read_bytes()
                 if data.count(managed) != 2 or optional in data:
                     raise ValueError("Review managed console binding changes")
+                for line in (b'        SendToConsole("bind " .. CONSOLE .. " +toggleconsole")',
+                             b'        SendToConsole("bind ".. CONSOLE          .." ".. keyBind)'):
+                    guarded = optional + b"\n    " + line + b"\n        end"
+                    if base.count(line) != 1 or (ROOT / LUA / name).read_bytes().count(guarded) != 1:
+                        raise ValueError("Review console rebind context")
+                    base = base.replace(line, guarded)
                 target.write_bytes(data.replace(managed, optional))
             before.write_bytes(base)
-            combined = git("merge-file", "-p", str(target), str(before), str(ROOT / LUA / name))
+            other = ROOT / LUA / name
+            if name == "novr.lua":
+                # Both trees already contain these fixes at different call sites.
+                # Verify them before merging the remaining independent fork edits.
+                fork = other.read_bytes()
+                start = fork.index(b"        -- Use the map's own credits transition")
+                stop = fork.index(b"        local map = GetMapName()", start)
+                credits = fork[start:stop]
+                pause = b'SendToConsole(DEFAULT_MENU and "bind PAUSE pause" or "bind PAUSE main_menu_exec")'
+                data = target.read_bytes()
+                if data.count(credits) != 1 or data.count(pause) != 2 or fork.count(pause) != 2:
+                    raise ValueError("Review credits and Pause integration")
+                other = Path(work) / "independent-novr.lua"
+                other.write_bytes(fork.replace(credits, b"").replace(pause, b'SendToConsole("bind PAUSE main_menu_exec")'))
+            combined = git("merge-file", "-p", str(target), str(before), str(other))
             if name == "novr.lua" and combined.count(b"function retireCablePart(") != 1:
                 raise ValueError("Missing or repeated Water Tower cleanup")
             if transfer:
