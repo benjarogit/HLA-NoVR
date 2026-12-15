@@ -31,4 +31,5 @@ jobs:
       - run: lua5.1 tests/mouse_axes.lua
       - run: lua5.1 tests/console_key.lua
       - run: lua5.1 tests/death_load.lua
+      - run: lua5.1 tests/water_tower_transition.lua
       - run: python3 -m py_compile tools/proton-hud.py integrations/ankergames/build.py
