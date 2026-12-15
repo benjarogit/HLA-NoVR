@@ -20,7 +20,7 @@ Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdate
 
 ## AnkerGames-Testversion unter Linux
 
-1. Vollständigen Git-Checkout von codex/develop, Lua 5.1 und einen vertrauenswürdigen [Wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) mit den Hotel-Änderungen von v19 verwenden. Der Paketbau führt den lokalen Wrapper-Helper aus. In v18 fehlen diese Änderungen.
+1. Vollständigen Git-Checkout von codex/develop, Lua 5.1 und einen vertrauenswürdigen [Wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) am Tag `alyx-linux-v20` verwenden. Der Paketbau führt den lokalen Wrapper-Helper aus. Für die normale Installation genügt die [Anleitung für Linux v20](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/de/games/half-life-alyx.md).
 2. Im Mod-Verzeichnis `python3 integrations/ankergames/build.py /pfad/zum/wrapper /tmp/novr-adapter.zip` ausführen. Einen neuen Dateinamen wählen.
 3. In einer isolierten Testinstallation `HLA_STARTER_MODE=install HLA_STARTER_ZIP=/tmp/novr-adapter.zip sh /pfad/zum/wrapper/scripts/half-life-alyx-starter.sh /bin/false "/pfad/zum/test/game/bin/win64/hlvr.exe"` ausführen. Der Platzhalter für den Runner gilt nur für die Installation.
 4. Im eingerichteten AnkerGames-Starter **Start without VR** wählen. Die normale Online-Installation lädt weiter den ursprünglichen Steam-Deck-Branch.
@@ -32,6 +32,33 @@ Der Adapter erzeugt drei überlappende Lua-Dateien aus der festgelegten Original
 Wenn du die Konsole schon über das Spiel öffnen kannst, setze vor dem Start in `game/hlvr/scripts/vscripts/bindings.lua` den Eintrag `CONSOLE = ""`. Standardmäßig ist `"C"` eingestellt. Bei einem leeren Wert legt NoVR keine zusätzliche Konsolentaste fest.
 
 Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, welche Funktion auf C liegt. Wenn dort noch `+toggleconsole` steht und du diese Belegung entfernen möchtest, führe `unbind C` und danach `writekeybindings` aus.
+
+## Workshop
+
+[Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
+
+| Steam Workshop | Startkarte |
+| --- | --- |
+| [Levitation](https://steamcommunity.com/sharedfiles/filedetails/?id=2881604879) | `01_intro` |
+| [Extra-Ordinary Value](https://steamcommunity.com/sharedfiles/filedetails/?id=2938438773) | `youreawake` |
+| [Belomorskaya Station](https://steamcommunity.com/sharedfiles/filedetails/?id=2110621864) | `belomorskaya` |
+| [Overcharge](https://steamcommunity.com/sharedfiles/filedetails/?id=2113083464) | `mc1_higgue` |
+| [Post-Human](https://steamcommunity.com/sharedfiles/filedetails/?id=2951332188) | `post-human_intro` |
+| [Buckshot Bugs](https://steamcommunity.com/sharedfiles/filedetails/?id=3086502947) | `buckshot_bugs` |
+| [Re-Education](https://steamcommunity.com/sharedfiles/filedetails/?id=2944449326) | `re-education` |
+| [Loco-motive](https://steamcommunity.com/sharedfiles/filedetails/?id=2212946578) | `locomotive` |
+
+1. Für diese Karten den **Original-Launcher** in einer separaten Steam-Testinstallation verwenden. Der Community-Fork hat derzeit keinen eigenen `mods`-Zweig.
+2. Die gewünschte Kampagne im Workshop abonnieren, im Original-Launcher `mods` als Branch wählen und Play drücken.
+3. In einem separaten Spielstand über die Konsole mit `addon_list` die Aktivierung prüfen. Für Levitation zum Beispiel `addon_play 01_intro` ausführen. Für die Originalkampagne anschließend wieder `main` wählen.
+
+## Offene Rückmeldungen von ModDB
+
+| Meldung | Nächste Prüfung |
+| --- | --- |
+| [Jeff – Müllpresse bleibt offen](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Vor und nach dem Laden prüfen, ob E am Bedienelement den Schließvorgang auslöst. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) betrifft mehrere Probleme im selben Kapitel. Die Ursache kann eine andere sein. |
+| [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Die Reihenfolge der ersten beiden Aufnahmen mit [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) vergleichen. |
+| [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [Launcher #48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) prüfen, bei welcher Anfrage der Fehler auftritt und ob der Launcher bedienbar bleibt. |
 
 ## Pflege
 

@@ -20,7 +20,7 @@ The launcher looks for a matching launcher binary and SHA-256 digest in the fork
 
 ## AnkerGames Linux development setup
 
-1. Use a full Git checkout of codex/develop, Lua 5.1 and a trusted [wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) checkout containing the v19 Hotel changes. The build runs the local wrapper helper. The released v18 helper lacks those changes.
+1. Use a full Git checkout of codex/develop, Lua 5.1 and a trusted [wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) checkout at tag `alyx-linux-v20`. The build runs the local wrapper helper. For a regular installation, follow the [Linux v20 guide](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/en/games/half-life-alyx.md).
 2. Run `python3 integrations/ankergames/build.py /path/to/wrapper /tmp/novr-adapter.zip` from the mod checkout. Use a new output filename.
 3. In an isolated test installation, run `HLA_STARTER_MODE=install HLA_STARTER_ZIP=/tmp/novr-adapter.zip sh /path/to/wrapper/scripts/half-life-alyx-starter.sh /bin/false "/path/to/test/game/bin/win64/hlvr.exe"`. The runner placeholder is only for installation.
 4. Choose **Start without VR** in the configured AnkerGames starter. The regular online install option still fetches the original Steam Deck branch.
@@ -32,6 +32,33 @@ The adapter rebuilds three overlapping Lua files from the pinned upstream baseli
 If you already open the console with the engine shortcut, set `CONSOLE = ""` in `game/hlvr/scripts/vscripts/bindings.lua` before starting NoVR. The default is `"C"`. An empty value stops NoVR from assigning an extra console key.
 
 Existing saved bindings stay in place. If `bind C` in the console still reports `+toggleconsole` and you want to remove it, run `unbind C` and then `writekeybindings`. Check the current assignment first to avoid removing another action.
+
+## Workshop
+
+[Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.
+
+| Steam Workshop | Starting map |
+| --- | --- |
+| [Levitation](https://steamcommunity.com/sharedfiles/filedetails/?id=2881604879) | `01_intro` |
+| [Extra-Ordinary Value](https://steamcommunity.com/sharedfiles/filedetails/?id=2938438773) | `youreawake` |
+| [Belomorskaya Station](https://steamcommunity.com/sharedfiles/filedetails/?id=2110621864) | `belomorskaya` |
+| [Overcharge](https://steamcommunity.com/sharedfiles/filedetails/?id=2113083464) | `mc1_higgue` |
+| [Post-Human](https://steamcommunity.com/sharedfiles/filedetails/?id=2951332188) | `post-human_intro` |
+| [Buckshot Bugs](https://steamcommunity.com/sharedfiles/filedetails/?id=3086502947) | `buckshot_bugs` |
+| [Re-Education](https://steamcommunity.com/sharedfiles/filedetails/?id=2944449326) | `re-education` |
+| [Loco-motive](https://steamcommunity.com/sharedfiles/filedetails/?id=2212946578) | `locomotive` |
+
+1. Use the **original launcher** in a separate Steam test installation. The community fork currently has no `mods` branch.
+2. Subscribe to the campaign in the Workshop, select `mods` in the original launcher and press Play.
+3. Use a separate save slot and check activation with `addon_list` in the console. For Levitation, run `addon_play 01_intro`. Switch back to `main` for the original campaign.
+
+## Open ModDB reports
+
+| Report | Next check |
+| --- | --- |
+| [Jeff – compactor stays open](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Check whether using the control starts the closing sequence before and after loading. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) covers several issues in this chapter and may have a different cause. |
+| [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Compare the first two pickups in order with [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286). |
+| [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | For [Launcher #48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48), identify the failing request and check whether the launcher remains usable. |
 
 ## Maintenance
 
