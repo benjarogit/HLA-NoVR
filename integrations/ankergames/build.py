@@ -12,7 +12,7 @@ BASE = "7f9b05ab4a40126012104ed9d656c3ab3589776a"
 # The wrapper owns these overlapping Lua edits. Re-review on any fork change.
 OWNED = {
     "novr.lua": "79ebd1f4b04ff482bff505abe99675ec8177a35b",
-    "useextra.lua": "2ab062ea2213060b7bc3a7d6018a0a4b5f497981",
+    "useextra.lua": "47c94689f51173b00a8303653ba33b14bb38f494",
     "wristpockets.lua": "8e87eb2dab38b66754cbd6ce125527a63b491c0d",
 }
 LUA = "game/hlvr/scripts/vscripts/"
