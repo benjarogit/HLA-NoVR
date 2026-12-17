@@ -47,7 +47,7 @@ Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, we
 
 ## Workshop
 
-[Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
+[Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Der [Community-Launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sendet Aktivierung und Kartenstart zusammen. Der Menütest hat die Befehlsfolge für alle acht Einträge geprüft. Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
 
 | Steam Workshop | Startkarte |
 | --- | --- |
@@ -66,11 +66,11 @@ Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, we
 
 ## Offene Rückmeldungen von ModDB
 
-| Meldung | Nächste Prüfung |
+| Meldung | Stand und nächste Prüfung |
 | --- | --- |
 | [Jeff – Müllpresse bleibt offen](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Vor und nach dem Laden prüfen, ob E am Bedienelement den Schließvorgang auslöst. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) betrifft mehrere Probleme im selben Kapitel. Die Ursache kann eine andere sein. |
-| [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Die Reihenfolge der ersten beiden Aufnahmen mit [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) vergleichen. |
-| [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [Launcher #48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) prüfen, bei welcher Anfrage der Fehler auftritt und ob der Launcher bedienbar bleibt. |
+| [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Prüfe getrennt, ob die Pistole bei der Übergabe oder erst nach dem ersten Magazin verschwindet. Bei [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) trat der Fehler laut Rückmeldung nur mit einem zusätzlichen russischen Sprachpaket auf. |
+| [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) bleibt die Ursache offen. Mit [der Launcher-Korrektur](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80) war „Spielen“ nach simulierten Downloadfehlern wieder verfügbar. Bitte melde, ob der Fehler beim Versionscheck oder beim Download auftritt. |
 
 ## Pflege
 
