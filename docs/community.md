@@ -47,7 +47,7 @@ Existing saved bindings stay in place. If `bind C` in the console still reports 
 
 ## Workshop
 
-[Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.
+[Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The [community launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sends activation and map selection together. A menu test verified the command sequence for all eight entries. The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.
 
 | Steam Workshop | Starting map |
 | --- | --- |
@@ -66,11 +66,11 @@ Existing saved bindings stay in place. If `bind C` in the console still reports 
 
 ## Open ModDB reports
 
-| Report | Next check |
+| Report | Status and next check |
 | --- | --- |
 | [Jeff – compactor stays open](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Check whether using the control starts the closing sequence before and after loading. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) covers several issues in this chapter and may have a different cause. |
-| [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Compare the first two pickups in order with [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286). |
-| [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | For [Launcher #48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48), identify the failing request and check whether the launcher remains usable. |
+| [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Check whether the pistol disappears on handover or after the first magazine. The reporter of [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) only saw the problem with an extra Russian voice pack. |
+| [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | The cause of [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) is still unknown. With the [launcher fix](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80), Play became available again after simulated download failures. Please report whether the version check or download failed. |
 
 ## Maintenance
 
