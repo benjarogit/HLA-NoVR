@@ -45,6 +45,16 @@ Wenn du die Konsole schon über das Spiel öffnen kannst, setze vor dem Start in
 
 Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, welche Funktion auf C liegt. Wenn dort noch `+toggleconsole` steht und du diese Belegung entfernen möchtest, führe `unbind C` und danach `writekeybindings` aus.
 
+## Mund mit Alt zuhalten
+
+Im Steam-Launcher mit eigenem Spielmenü kannst du die [vorgeschlagene Alt-Taste](https://github.com/HLANoVR/HLA-NoVR/pull/297) selbst wählen. Die Standardtaste bleibt **H**.
+
+1. Prüfe unter **Optionen → Tastenbelegung**, ob Alt frei ist.
+2. Wähle **Mund Verdecken** und drücke die linke Alt-Taste.
+3. Starte das Spiel neu und halte Alt gedrückt, wenn Alyx in der Nähe von Jeff husten muss.
+
+Mit dem Standardmenü kannst du bei geschlossenem Spiel im Installationsordner unter Windows oder Linux in `game/hlvr/scripts/vscripts/bindings.lua` die vorhandene Zeile auf `COVER_MOUTH = "ALT"` ändern. Mit `COVER_MOUTH = "H"` stellst du die Standardtaste wieder her.
+
 ## Workshop
 
 [Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Der [Community-Launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sendet Aktivierung und Kartenstart zusammen. Der Menütest hat die Befehlsfolge für alle acht Einträge geprüft. Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
@@ -68,8 +78,8 @@ Gespeicherte Belegungen bleiben erhalten. Prüfe in der Konsole mit `bind C`, we
 
 | Meldung | Stand und nächste Prüfung |
 | --- | --- |
-| [Jeff – Müllpresse bleibt offen](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Vor und nach dem Laden prüfen, ob E am Bedienelement den Schließvorgang auslöst. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) betrifft mehrere Probleme im selben Kapitel. Die Ursache kann eine andere sein. |
-| [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Prüfe getrennt, ob die Pistole bei der Übergabe oder erst nach dem ersten Magazin verschwindet. Bei [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) trat der Fehler laut Rückmeldung nur mit einem zusätzlichen russischen Sprachpaket auf. |
+| [Jeff – Müllpresse bleibt offen](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Im [Test der Korrektur](https://github.com/HLANoVR/HLA-NoVR/pull/357) schloss ein Druck auf E die Tür vollständig, auch nach dem Laden. Der gesamte Abschnitt mit Jeff und die Aufzugprobleme aus [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) bleiben ungeprüft. |
+| [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Mit aktiven Schwerkrafthandschuhen nahm E im vorbereiteten Labor erst die Pistole und dann das Magazin auf. Die Pistole hatte danach 10 Schuss. Der vollständige Tutorialablauf und das zusätzliche russische Sprachpaket aus [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) bleiben ungeprüft. |
 | [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) bleibt die Ursache offen. Mit [der Launcher-Korrektur](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80) war „Spielen“ nach simulierten Downloadfehlern wieder verfügbar. Bitte melde, ob der Fehler beim Versionscheck oder beim Download auftritt. |
 
 ## Pflege
