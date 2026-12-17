@@ -45,6 +45,16 @@ If you already open the console with the engine shortcut, set `CONSOLE = ""` in 
 
 Existing saved bindings stay in place. If `bind C` in the console still reports `+toggleconsole` and you want to remove it, run `unbind C` and then `writekeybindings`. Check the current assignment first to avoid removing another action.
 
+## Hold Alt to cover your mouth
+
+With the Steam launcher's custom game menu you can choose the [proposed Alt shortcut](https://github.com/HLANoVR/HLA-NoVR/pull/297) yourself. The default remains **H**.
+
+1. In **Options → Input Mapping**, check that Alt is free.
+2. Select **Cover Mouth** and press left Alt.
+3. Restart the game and hold Alt when Alyx needs to cough near Jeff.
+
+With the default menu on Windows or Linux, close the game and edit the existing line in `game/hlvr/scripts/vscripts/bindings.lua` in your installation folder. Set it to `COVER_MOUTH = "ALT"` or restore the default with `COVER_MOUTH = "H"`.
+
 ## Workshop
 
 [Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The [community launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sends activation and map selection together. A menu test verified the command sequence for all eight entries. The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.
@@ -68,8 +78,8 @@ Existing saved bindings stay in place. If `bind C` in the console still reports 
 
 | Report | Status and next check |
 | --- | --- |
-| [Jeff – compactor stays open](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Check whether using the control starts the closing sequence before and after loading. [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) covers several issues in this chapter and may have a different cause. |
-| [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Check whether the pistol disappears on handover or after the first magazine. The reporter of [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) only saw the problem with an extra Russian voice pack. |
+| [Jeff – compactor stays open](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | In a [focused test](https://github.com/HLANoVR/HLA-NoVR/pull/357), pressing E once closed the door fully, including after loading. The full Jeff encounter and the elevator issues in [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) remain unverified. |
+| [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | With gravity gloves enabled in a staged lab test, E picked up the pistol and then the magazine, leaving 10 rounds loaded. The full tutorial and the extra Russian voice pack from [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) remain unverified. |
 | [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | The cause of [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) is still unknown. With the [launcher fix](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80), Play became available again after simulated download failures. Please report whether the version check or download failed. |
 
 ## Maintenance
