@@ -74,6 +74,17 @@ Mit dem Standardmenü kannst du bei geschlossenem Spiel im Installationsordner u
 2. Die gewünschte Kampagne im Workshop abonnieren, im Original-Launcher `mods` als Branch wählen und Play drücken.
 3. In einem separaten Spielstand über die Konsole mit `addon_list` die Aktivierung prüfen. Für Levitation zum Beispiel `addon_play 01_intro` ausführen. Für die Originalkampagne anschließend wieder `main` wählen.
 
+<details>
+<summary>Levitation startet, aber die Leiter oder das Ventil reagiert nicht</summary>
+
+1. Abonniere alle fünf Teile der [Steam-Sammlung](https://steamcommunity.com/sharedfiles/filedetails/?id=2881604879). Die Nummer der Sammlung ist keine spielbare Karte.
+2. Prüfe mit `addon_list`, ob alle fünf Teile aktiv sind. Ihre IDs sind `2880785403`, `2883987737`, `2883990019`, `2883993586` und `2884416378`.
+3. Prüfe, ob du den Zweig `mods` des Originalprojekts verwendest. In `01_intro` musst du direkt am Fuß der Leiter **Benutzen** drücken. Das Uhrturmventil hat eine eigene Interaktion auf der nächsten Karte `02_notimelikenow`.
+
+Wenn du weiterhin festhängst, gib bei [Issue #288](https://github.com/HLANoVR/HLA-NoVR/issues/288) die Karte und den betroffenen Gegenstand an. Wir haben die [Skriptaufrufe](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua) isoliert geprüft. Der Spieltest steht noch aus.
+
+</details>
+
 ## Offene Rückmeldungen von ModDB
 
 | Meldung | Stand und nächste Prüfung |

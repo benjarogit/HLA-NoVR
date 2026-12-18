@@ -74,6 +74,17 @@ With the default menu on Windows or Linux, close the game and edit the existing 
 2. Subscribe to the campaign in the Workshop, select `mods` in the original launcher and press Play.
 3. Use a separate save slot and check activation with `addon_list` in the console. For Levitation, run `addon_play 01_intro`. Switch back to `main` for the original campaign.
 
+<details>
+<summary>Levitation starts but the ladder or valve does not respond</summary>
+
+1. Subscribe to all five parts in the [Steam collection](https://steamcommunity.com/sharedfiles/filedetails/?id=2881604879). The collection ID is not a playable map.
+2. Check that `addon_list` shows all five parts enabled. Their IDs are `2880785403`, `2883987737`, `2883990019`, `2883993586` and `2884416378`.
+3. Check that you are using the original project's `mods` branch. In `01_intro`, stand right at the foot of the ladder and press **Use**. The clock tower valve has its own interaction on the next map, `02_notimelikenow`.
+
+If you are still stuck, include the map and object in [issue #288](https://github.com/HLANoVR/HLA-NoVR/issues/288). We checked the [script callbacks](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua) in isolation. An in-game test is pending.
+
+</details>
+
 ## Open ModDB reports
 
 | Report | Status and next check |
