@@ -55,6 +55,12 @@ Im Steam-Launcher mit eigenem Spielmenü kannst du die [vorgeschlagene Alt-Taste
 
 Mit dem Standardmenü kannst du bei geschlossenem Spiel im Installationsordner unter Windows oder Linux in `game/hlvr/scripts/vscripts/bindings.lua` die vorhandene Zeile auf `COVER_MOUTH = "ALT"` ändern. Mit `COVER_MOUTH = "H"` stellst du die Standardtaste wieder her.
 
+## Laserminen auf der Hotelstraße
+
+Rüste auf `a3_hotel_street` das Multitool aus, geh nah heran und ziele direkt auf die Mine. Drücke die primäre Feuertaste (standardmäßig die linke Maustaste). Warte, bis der Strahl verschwindet, bevor du die Tür öffnest. Beim Laden entfernt das Spiel Minen, die du mit dem Multitool entschärft hast. Die übrigen Minen bleiben an ihrem Platz.
+
+Der Hinweis zum Ducken im Sprung zeigt jetzt deine Tasten für Springen und Ducken an. Bei eigener Belegung ist der Hinweis auf Englisch. Für das Fenster in der Quarantänezone gibt es einen eigenen Hinweis.
+
 ## Workshop
 
 [Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Der [Community-Launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sendet Aktivierung und Kartenstart zusammen. Der Menütest hat die Befehlsfolge für alle acht Einträge geprüft. Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
