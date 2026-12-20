@@ -30,6 +30,18 @@ Weitere Branches dienen einzelnen Pull Requests. Du musst sie weder auswählen n
 
 Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdatei und ihrer SHA-256-Prüfsumme. Die Mod kommt aus dem gewählten Branch. Eine Änderung von version.lua löst die Neuinstallation aus. Der vollständige Update-Test setzt ein veröffentlichtes Release voraus.
 
+### Was du im Spiel siehst
+
+Im Hauptmenü kannst du ein neues Spiel starten oder deinen Spielstand fortsetzen. Auf dem Balkon in City 17 siehst du das Fadenkreuz in der Bildschirmmitte.
+
+![Deutsches NoVR-Hauptmenü mit „Weiter“ und „Neues Spiel starten“](screenshots/novr-menu-de.webp)
+![Blick vom Balkon über City 17 mit dem Fadenkreuz in der Mitte](screenshots/city-17-balcony.webp)
+
+Achte beim Spielen auf die Hinweise in der Bildschirmmitte. An der Winde bestätigt der Text, dass du die Stange gelöst hast. Am Fenster siehst du, wie du springst und dich in der Luft duckst. Die angezeigten Tasten können bei dir anders belegt sein.
+
+![An der Winde erscheint die Bestätigung „Stange der Winde gelöst.“](screenshots/winch-hint.webp)
+![Sprung durchs Fenster mit der Leertaste und gedrückter Strg-Taste in der Luft](screenshots/crouch-jump.webp)
+
 ## AnkerGames-Testversion unter Linux
 
 1. Vollständigen Git-Checkout von codex/develop, Lua 5.1 und einen vertrauenswürdigen [Wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) am Tag `alyx-linux-v20` verwenden. Der Paketbau führt den lokalen Wrapper-Helper aus. Für die normale Installation genügt die [Anleitung für Linux v20](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/de/games/half-life-alyx.md).

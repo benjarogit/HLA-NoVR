@@ -30,6 +30,18 @@ Other branches support individual pull requests. Players can ignore them.
 
 The launcher looks for a matching launcher binary and SHA-256 digest in the fork's latest release. Mod downloads use the selected branch. A change to version.lua triggers reinstallation. End-to-end updates require a published release.
 
+### What to look for in the game
+
+Use the main menu to start a new game or continue a save. On the balcony in City 17, look for the crosshair in the middle of the screen. These screenshots show the German interface.
+
+![NoVR main menu with Continue and New Game in German](screenshots/novr-menu-de.webp)
+![View over City 17 from the balcony with the crosshair in the center](screenshots/city-17-balcony.webp)
+
+Watch the prompts in the middle of the screen. At the winch, a message confirms that the bar has been released. At the window, the prompt shows how to jump and crouch in midair. Your key bindings may differ.
+
+![The message at the winch confirms that the bar has been released](screenshots/winch-hint.webp)
+![Window prompt showing Space to jump and Ctrl to crouch in midair](screenshots/crouch-jump.webp)
+
 ## AnkerGames Linux development setup
 
 1. Use a full Git checkout of codex/develop, Lua 5.1 and a trusted [wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) checkout at tag `alyx-linux-v20`. The build runs the local wrapper helper. For a regular installation, follow the [Linux v20 guide](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/en/games/half-life-alyx.md).
