@@ -56,7 +56,20 @@ QUICK_LOAD = "f6"
 assert(run("QuickSave") == "[F5] Save, [F6] Load, [M] Main Menu")
 QUICK_SAVE, QUICK_LOAD, MAIN_MENU = "mouse4", "F9", "home"
 assert(run("QuickSave") == "[MOUSE4] Save, [F9] Load, [HOME] Main Menu")
+function GetMapName() return "a3_hotel_street" end
+JUMP, CROUCH = "space", "ctrl"
+run("CrouchJump", "text_crouchjump")
+JUMP = "mouse4"
+assert(run("CrouchJump") == "[MOUSE4] Jump, then [CTRL] Crouch in midair")
+CROUCH = "c"
+assert(run("CrouchJump") == "[MOUSE4] Jump, then [C] Crouch in midair")
+JUMP = "SPACE"
+assert(run("CrouchJump") == "[SPACE] Jump, then [C] Crouch in midair")
+JUMP = nil
+run("CrouchJump", "text_crouchjump")
+JUMP = "SPACE"
 failSpawn = true
+run("CrouchJump", "text_crouchjump")
 run("QuickSave", "text_quicksave_tutorial")
 run("Ladder", "text_ladder")
 print("Tutorial key checks passed")

@@ -55,6 +55,12 @@ With the Steam launcher's custom game menu you can choose the [proposed Alt shor
 
 With the default menu on Windows or Linux, close the game and edit the existing line in `game/hlvr/scripts/vscripts/bindings.lua` in your installation folder. Set it to `COVER_MOUTH = "ALT"` or restore the default with `COVER_MOUTH = "H"`.
 
+## Hotel street tripmines
+
+On `a3_hotel_street`, equip the multitool, move close and aim directly at the mine. Press primary fire (left mouse button by default). Wait for the beam to disappear before opening the door. Loading a save removes mines you already disarmed with the tool. Other mines remain in place.
+
+The crouch-jump prompt now shows your assigned jump and crouch keys. Custom hints use English. The Quarantine Zone window has its own hint.
+
 ## Workshop
 
 [Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The [community launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sends activation and map selection together. A menu test verified the command sequence for all eight entries. The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.
