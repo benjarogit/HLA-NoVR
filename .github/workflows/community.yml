@@ -17,4 +17,5 @@ jobs:
           for test in tests/*.lua; do
             lua5.1 "$test" || exit 1
           done
+      - run: python3 tests/novr_manifest.py
       - run: python3 -m py_compile tools/proton-hud.py

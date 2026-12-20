@@ -99,6 +99,10 @@ If you are still stuck, include the map and object in [issue #288](https://githu
 | [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | With gravity gloves enabled in a staged lab test, E picked up the pistol and then the magazine, leaving 10 rounds loaded. The full tutorial and the extra Russian voice pack from [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) remain unverified. |
 | [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | The cause of [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) is still unknown. With the [launcher fix](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80), Play became available again after simulated download failures. Please report whether the version check or download failed. |
 
+## Combine Suppressor
+
+The Suppressor can fire again in the processing plant. The weapon manifest now includes the heavy machine gun and retains the fork’s HUD icons. In an isolated Linux test on the original map, the player took repeated hits at close range. The test staged the encounter after the lift ride. It did not cover the full route or Windows.
+
 ## Maintenance
 
-Promote verified fixes to `main` independently of release dates. Fast-forward codex/upstream from HLANoVR/main and merge into codex/develop for testing. Start individual upstream fixes from the clean baseline. Keep wrapper configuration, distribution settings and packaging out of upstream PRs. Before a packaged release, verify a fresh install, an upgrade, a map load and a copied save.
+Maintain fixes in this fork. Review upstream issues and incoming changes, then selectively apply relevant commits after testing. Do not open new upstream pull requests. Keep wrapper-specific changes separate. Verify a fresh install, an upgrade, a map load and a copied save before a packaged release.

@@ -99,6 +99,10 @@ Wenn du weiterhin festhängst, gib bei [Issue #288](https://github.com/HLANoVR/H
 | [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Mit aktiven Schwerkrafthandschuhen nahm E im vorbereiteten Labor erst die Pistole und dann das Magazin auf. Die Pistole hatte danach 10 Schuss. Der vollständige Tutorialablauf und das zusätzliche russische Sprachpaket aus [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) bleiben ungeprüft. |
 | [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) bleibt die Ursache offen. Mit [der Launcher-Korrektur](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80) war „Spielen“ nach simulierten Downloadfehlern wieder verfügbar. Bitte melde, ob der Fehler beim Versionscheck oder beim Download auftritt. |
 
+## Combine-Suppressor
+
+Der Suppressor kann in der Verarbeitungsanlage wieder schießen. Die Waffenliste enthält jetzt das schwere Maschinengewehr. Die HUD-Symbole des Forks bleiben erhalten. Im isolierten Linux-Test auf der Originalkarte erlitt die Spielfigur aus kurzer Distanz mehrere Treffer. Der Test stellte die Begegnung nach der Liftfahrt nach. Der vollständige Weg und Windows wurden dabei nicht geprüft.
+
 ## Pflege
 
-Geprüfte Fixes unabhängig vom Release-Termin auf `main` übernehmen. codex/upstream per Fast-Forward aus HLANoVR/main aktualisieren und die Änderungen in codex/develop testen. Einzelne allgemeine Fixes vom sauberen Originalstand abzweigen. Wrapper-Konfiguration, Vertriebsdetails und Paketbau bleiben außerhalb der Upstream-PRs. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
+Korrekturen in diesem Fork pflegen. Offene Fehlerberichte und neue Änderungen im Originalprojekt prüfen und passende Commits nach Tests gezielt übernehmen. Keine neuen Pull Requests beim Originalprojekt einreichen. Wrapper-spezifische Anpassungen getrennt halten. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
