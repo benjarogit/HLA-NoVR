@@ -529,8 +529,22 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
             if cardPosition then
                 traceTable.pos=cardPosition
             elseif traceTable.hit then -- TODO: under certain angle you still can drop item into wall
-                local model = traceTable.enthit:GetModelName()
-                if model == "models/props_combine/combine_battery/combine_battery_post.vmdl" or model == "models/props_combine/health_charger/combine_health_charger_guage.vmdl" then
+                local model = traceTable.enthit and traceTable.enthit:GetModelName()
+                local wanted
+                if model == "models/props_combine/combine_battery/combine_battery_post.vmdl" then
+                    wanted = 3
+                elseif model == "models/props_combine/health_charger/combine_health_charger_guage.vmdl" then
+                    wanted = 5
+                end
+                if wanted then
+                    -- Do not drop an unrelated item into an incompatible socket.
+                    local match = GetPocketSlotToUse(slot1ItemId, slot2ItemId, wanted)
+                    if match == 0 then
+                        SendToConsole("snd_sos_start_soundevent PlayerTeleport.Fail")
+                        return
+                    end
+                    pocketSlotId = match
+                    itemTypeId = wanted
                     print("[WristPockets] Tried to insert item.")
                     traceTable.pos = traceTable.pos - (traceTable.pos - player:EyePosition()):Normalized() * 5
                 else
@@ -540,12 +554,14 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                 end
             end
 
+            local ent
             if itemTypeId == 3 or itemTypeId == 4 or itemTypeId == 5 or itemTypeId == 6 then
                 local entName = Storage:LoadString("pocketslots_slot" .. pocketSlotId .. "_objname")
                 local keepItemInstance = Storage:LoadBoolean("pocketslots_slot" .. pocketSlotId .. "_keepiteminstance")
                 -- if entName ~= "" and not Storage:LoadBoolean("pocketslots_slot" .. pocketSlotId .. "_keepacrossmaps") then
                 if entName ~= "" and keepItemInstance then
                     ent = Entities:FindByName(nil, entName)
+                    if not IsValidEntity(ent) then return end
                     ent:EnableMotion() -- put item back from void, solution by FrostEpex
                     ent:SetOrigin(traceTable.pos)
                     ent:SetAngles(0,player_ang.y,0)
@@ -583,6 +599,7 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                 end
             else -- generic object
                 ent = SpawnEntityFromTableSynchronous(itemsClasses[itemTypeId], {["origin"]= traceTable.pos.x .. " " .. traceTable.pos.y .. " " .. traceTable.pos.z, ["angles"]= player_ang })
+                if not IsValidEntity(ent) then return end
             end
 
             player:Attribute_SetIntValue("pocketslots_slot" .. pocketSlotId .. "" , 0)

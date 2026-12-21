@@ -92,6 +92,8 @@ The crouch-jump prompt now shows your assigned jump and crouch keys. Custom hint
 2. Subscribe to the campaign in the Workshop, select `mods` in the original launcher and press Play.
 3. Use a separate save slot and check activation with `addon_list` in the console. For Levitation, run `addon_play 01_intro`. Switch back to `main` for the original campaign.
 
+**Other campaigns.** The [upstream compatibility notes](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/README.md) list Resident Alyx: biohazard, GoldenEye Alyx 007 – Dam and Red Dust as unsupported or in development. Their map names appear in the script, but none has a launch button in this fork. The upstream Workshop branch also omits power-routing puzzles.
+
 <details>
 <summary>Levitation starts but the ladder or valve does not respond</summary>
 
@@ -110,6 +112,12 @@ If you are still stuck, include the map and object in [issue #288](https://githu
 | [Jeff – compactor stays open](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | In a [focused test](https://github.com/HLANoVR/HLA-NoVR/pull/357), pressing E once closed the door fully, including after loading. The full Jeff encounter and the elevator issues in [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) remain unverified. |
 | [Item disappears during the tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | With gravity gloves enabled in a staged lab test, E picked up the pistol and then the magazine, leaving 10 rounds loaded. The full tutorial and the extra Russian voice pack from [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) remain unverified. |
 | [Launcher error 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | The cause of [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) is still unknown. With the [launcher fix](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80), Play became available again after simulated download failures. Please report whether the version check or download failed. |
+
+## Wrist pockets and loading after death
+
+Aim at the battery post or health charger and press the drop key (default **X**). If neither pocket holds the required item, both stay unchanged. Aim at clear space to drop an item normally.
+
+On death, NoVR releases both attack inputs before assigning the load commands. In the Linux test with the SMG, the ammo count stayed unchanged after F9 until the next click.
 
 ## Combine Suppressor
 

@@ -3001,7 +3001,10 @@ if GlobalSys:CommandLineCheck("-novr") then
         end
         WristPockets_StopUpdateLoop()
         SendToConsole("disable_flashlight")
-        RebindKeysTo('"load autosave"')
+        -- Release held attacks before the keys become load commands.
+        SendToConsole("-attack")
+        SendToConsole("-attack2")
+        RebindKeysTo('"vr_enable_fake_vr 0;vr_enable_fake_vr 0;load autosave"')
     end
 
     function GoToMainMenu(a, b)

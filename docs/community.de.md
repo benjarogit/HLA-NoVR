@@ -92,6 +92,8 @@ Der Hinweis zum Ducken im Sprung zeigt jetzt deine Tasten für Springen und Duck
 2. Die gewünschte Kampagne im Workshop abonnieren, im Original-Launcher `mods` als Branch wählen und Play drücken.
 3. In einem separaten Spielstand über die Konsole mit `addon_list` die Aktivierung prüfen. Für Levitation zum Beispiel `addon_play 01_intro` ausführen. Für die Originalkampagne anschließend wieder `main` wählen.
 
+**Weitere Kampagnen.** Laut [Kompatibilitätsliste des Originalprojekts](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/README.md) sind Resident Alyx: biohazard, GoldenEye Alyx 007 – Dam und Red Dust noch in Entwicklung oder ohne Unterstützung. Ihre Kartennamen stehen im Skript. Im Launcher dieses Forks gibt es dafür keine Startknöpfe. Im Workshop-Zweig des Originalprojekts entfallen außerdem die Stromrätsel.
+
 <details>
 <summary>Levitation startet, aber die Leiter oder das Ventil reagiert nicht</summary>
 
@@ -110,6 +112,12 @@ Wenn du weiterhin festhängst, gib bei [Issue #288](https://github.com/HLANoVR/H
 | [Jeff – Müllpresse bleibt offen](https://www.moddb.com/mods/half-life-alyx-novr#9298676) | Im [Test der Korrektur](https://github.com/HLANoVR/HLA-NoVR/pull/357) schloss ein Druck auf E die Tür vollständig, auch nach dem Laden. Der gesamte Abschnitt mit Jeff und die Aufzugprobleme aus [#268](https://github.com/HLANoVR/HLA-NoVR/issues/268) bleiben ungeprüft. |
 | [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Mit aktiven Schwerkrafthandschuhen nahm E im vorbereiteten Labor erst die Pistole und dann das Magazin auf. Die Pistole hatte danach 10 Schuss. Der vollständige Tutorialablauf und das zusätzliche russische Sprachpaket aus [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) bleiben ungeprüft. |
 | [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) bleibt die Ursache offen. Mit [der Launcher-Korrektur](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80) war „Spielen“ nach simulierten Downloadfehlern wieder verfügbar. Bitte melde, ob der Fehler beim Versionscheck oder beim Download auftritt. |
+
+## Taschen und Laden nach dem Tod
+
+Ziele auf den Batteriesockel oder die Heilstation und drücke die Taste zum Ablegen (standardmäßig **X**). Fehlt der passende Gegenstand, bleiben beide Taschen unverändert. Ziele zum normalen Ablegen auf eine freie Stelle.
+
+Beim Tod gibt NoVR beide Angriffstasten frei, bevor es die Tasten zum Laden umbelegt. Im Linux-Test mit der Schnellfeuerwaffe blieb das Magazin nach F9 unverändert, bis erneut geschossen wurde.
 
 ## Combine-Suppressor
 
