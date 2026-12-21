@@ -73,6 +73,10 @@ On `a3_hotel_street`, equip the multitool, move close and aim directly at the mi
 
 The crouch-jump prompt now shows your assigned jump and crouch keys. Custom hints use English. The Quarantine Zone window has its own hint.
 
+## Gates and latches
+
+Use the interact key (default **E**) on the chain-link gate above the mines in the processing plant. At the first sliding door in the distillery, aim at the door or its handle to release the small latch. Wait for the door to open.
+
 ## Workshop
 
 [Which add-ons work?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) These starting maps appear in both the [upstream list](https://github.com/HLANoVR/HLA-NoVR/tree/mods) and the [reviewed script](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). The [community launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sends activation and map selection together. A menu test verified the command sequence for all eight entries. The eight campaigns still need in-game testing in the fork. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) is unlisted and its compatibility is unknown.

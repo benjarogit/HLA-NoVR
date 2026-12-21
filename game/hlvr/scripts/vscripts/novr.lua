@@ -1463,6 +1463,41 @@ if GlobalSys:CommandLineCheck("-novr") then
         if GetMapName() == "a3_hotel_interior_rooftop" and player and player:GetHealth() > 0
             and interactWithHotelControlRoom(player) then return end
 
+        -- The chain-link gate above the mine room can ignore native +use.
+        if GetMapName() == "a3_c17_processing_plant" and player:GetHealth() > 0 then
+            local eye = player:EyePosition()
+            local trace = {startpos = eye, endpos = eye + player:EyeAngles():Forward() * 72, ignore = player, mask = -1}
+            TraceLine(trace)
+            local gate = trace.enthit
+            if trace.hit and gate and gate:GetClassname() == "prop_door_rotating_physics"
+                and math.abs(gate:GetAngles().y) > 179.9
+                and gate:GetModelName() == "models/props/chainlink_fence/chainlink_fence_gate_001_64_door.vmdl"
+                and (gate:GetOrigin() - Vector(-1364, -3938, 280)):Length() < 2 then
+                -- Let native Use move it first. Never toggle an already opening gate.
+                gate:SetThink(function()
+                    if IsValidEntity(player) and player:GetHealth() > 0 and math.abs(gate:GetAngles().y) > 179.9 then
+                        DoEntFireByInstanceHandle(gate, "Use", "", 0, player, player)
+                    end
+                end, "NoVRMineRoomGate", 0.15)
+                return
+            end
+        end
+
+        -- The introductory sliding door and its frame can hide the small red latch.
+        if GetMapName() == "a3_distillery" and player:GetHealth() > 0 then
+            local eye = player:EyePosition()
+            local trace = {startpos = eye, endpos = eye + player:EyeAngles():Forward() * 60, ignore = player, mask = -1}
+            TraceLine(trace)
+            local target = trace.hit and trace.enthit and trace.enthit:GetName()
+            if target == "5628_2901_barricade_door" or target == "5628_2901_door_frame_mesh_handle" then
+                local latch = Entities:FindByName(nil, "5628_2901_barricade_door_hook")
+                if latch and latch:Attribute_GetIntValue("used", 0) == 0 and latch:GetCycle() > 0.99 then
+                    DoEntFireByInstanceHandle(latch, "RunScriptFile", "useextra", 0, player, player)
+                    return
+                end
+            end
+        end
+
         player:Attribute_SetIntValue("used_gravity_gloves", 0)
         player:Attribute_SetIntValue("use_released", 0)
 

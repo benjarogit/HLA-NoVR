@@ -73,6 +73,10 @@ Rüste auf `a3_hotel_street` das Multitool aus, geh nah heran und ziele direkt a
 
 Der Hinweis zum Ducken im Sprung zeigt jetzt deine Tasten für Springen und Ducken an. Bei eigener Belegung ist der Hinweis auf Englisch. Für das Fenster in der Quarantänezone gibt es einen eigenen Hinweis.
 
+## Tore und Riegel
+
+Drücke am Gittertor über den Minen im Verarbeitungswerk die Benutzen-Taste (standardmäßig **E**). Ziele an der ersten Schiebetür in der Brennerei auf die Tür oder den Griff und drücke die Taste, um den kleinen Riegel zu lösen. Warte, bis sich die Tür öffnet.
+
 ## Workshop
 
 [Welche Zusatzkampagnen laufen?](https://www.moddb.com/mods/half-life-alyx-novr#9305193) Die folgenden Startkarten stehen sowohl in der [Upstream-Liste](https://github.com/HLANoVR/HLA-NoVR/tree/mods) als auch im [geprüften Skript](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/game/hlvr/scripts/vscripts/modsupport.lua). Der [Community-Launcher](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/81) sendet Aktivierung und Kartenstart zusammen. Der Menütest hat die Befehlsfolge für alle acht Einträge geprüft. Ein Spieltest der acht Kampagnen im Fork steht aus. [Incursion](https://www.moddb.com/mods/half-life-alyx-novr#9186420) ist dort nicht aufgeführt. Die Kompatibilität bleibt offen.
