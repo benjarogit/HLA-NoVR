@@ -31,6 +31,7 @@ jobs:
       - run: lua5.1 tests/tripmine.lua
       - run: lua5.1 tests/shack_wiring.lua
       - run: python3 tests/novr_manifest.py
+      - run: python3 tests/mod_version.py
       - run: lua5.1 tests/mouse_axes.lua
       - run: lua5.1 tests/pistol_burst.lua
       - run: lua5.1 tests/console_key.lua

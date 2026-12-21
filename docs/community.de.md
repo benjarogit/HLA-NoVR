@@ -28,7 +28,7 @@ Weitere Branches dienen einzelnen Pull Requests. Du musst sie weder auswählen n
 2. Launchersprache auswählen. Falls die Erkennung fehlschlägt, den Steam-Spielordner wählen. Für die Community-Version `main` auswählen. Auf `codex/develop` liegen zusätzliche Änderungen zur Prüfung.
 3. Play wählen. Für Tests eine separate Kopie der Konfiguration behalten. Das Installationsprogramm überspringt vorhandene Tastenbelegungen und ignoriert Dateien außerhalb der Mod-Pfade.
 
-Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdatei und ihrer SHA-256-Prüfsumme. Die Mod kommt aus dem gewählten Branch. Eine Änderung von version.lua löst die Neuinstallation aus. Der vollständige Update-Test setzt ein veröffentlichtes Release voraus.
+Der Launcher prüft das neueste Release auf eine neue Programmdatei und deren SHA-256-Prüfsumme. Mod-Updates prüft er separat im gewählten Branch. Ändert sich `version.lua`, lädt er die Mod auch ohne neues Launcher-Release herunter. Eigene Belegungen in `bindings.lua` bleiben erhalten.
 
 ### Was du im Spiel siehst
 
@@ -72,6 +72,10 @@ Mit dem Standardmenü kannst du bei geschlossenem Spiel im Installationsordner u
 Rüste auf `a3_hotel_street` das Multitool aus, geh nah heran und ziele direkt auf die Mine. Drücke die primäre Feuertaste (standardmäßig die linke Maustaste). Warte, bis der Strahl verschwindet, bevor du die Tür öffnest. Beim Laden entfernt das Spiel Minen, die du mit dem Multitool entschärft hast. Die übrigen Minen bleiben an ihrem Platz.
 
 Der Hinweis zum Ducken im Sprung zeigt jetzt deine Tasten für Springen und Ducken an. Bei eigener Belegung ist der Hinweis auf Englisch. Für das Fenster in der Quarantänezone gibt es einen eigenen Hinweis.
+
+## Tore und Riegel
+
+Drücke am Gittertor über den Minen im Verarbeitungswerk die Benutzen-Taste (standardmäßig **E**). Ziele an der ersten Schiebetür in der Brennerei auf die Tür oder den Griff und drücke die Taste, um den kleinen Riegel zu lösen. Warte, bis sich die Tür öffnet.
 
 ## Workshop
 
@@ -126,3 +130,5 @@ Der Suppressor kann in der Verarbeitungsanlage wieder schießen. Die Waffenliste
 ## Pflege
 
 Korrekturen in diesem Fork pflegen. Offene Fehlerberichte und neue Änderungen im Originalprojekt prüfen und passende Commits nach Tests gezielt übernehmen. Keine neuen Pull Requests beim Originalprojekt einreichen. Wrapper-spezifische Anpassungen getrennt halten. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
+
+Nimm Änderungen unter `game/` zuerst mit `git add` auf. Führe dann `python3 tests/mod_version.py --write` aus und nimm `game/hlvr/scripts/vscripts/version.lua` ebenfalls mit `git add` auf. Die CI prüft die Paketkennung gegen den Git-Index. Reine Dokumentationsänderungen lösen keinen Download aus.
