@@ -5,9 +5,15 @@ local source = file:read("*a")
 file:close()
 assert(loadstring(assert(source:match("(function RebindKeysTo.-)function GoToMainMenu"))))()
 local bindings = {}
+local held = {}
 function SendToConsole(cmd)
     local key, action = cmd:match('^bind (%S+) "(.+)"$')
-    if key then bindings[key] = action end
+    if cmd == "-attack" then held[PRIMARY_ATTACK] = nil end
+    if cmd == "-attack2" then held[SECONDARY_ATTACK] = nil end
+    if key then
+        assert(not held[key], "attack still held at rebind: " .. key)
+        bindings[key] = action
+    end
 end
 function SendToServerConsole(cmd) assert(cmd=="unpause") end
 function HUDHearts_StopUpdateLoop() end
@@ -37,6 +43,7 @@ for _, deck in ipairs({true,false}) do
     end
     bindings = {}
     quick()
+    held = {[PRIMARY_ATTACK]=true, [SECONDARY_ATTACK]=true}
     onDeath(player)
     checkBindings()
     for i, delay in ipairs({0, 0.02}) do

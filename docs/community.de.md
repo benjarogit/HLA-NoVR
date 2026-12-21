@@ -30,6 +30,18 @@ Weitere Branches dienen einzelnen Pull Requests. Du musst sie weder auswählen n
 
 Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdatei und ihrer SHA-256-Prüfsumme. Die Mod kommt aus dem gewählten Branch. Eine Änderung von version.lua löst die Neuinstallation aus. Der vollständige Update-Test setzt ein veröffentlichtes Release voraus.
 
+### Was du im Spiel siehst
+
+Im Hauptmenü kannst du ein neues Spiel starten oder deinen Spielstand fortsetzen. Auf dem Balkon in City 17 siehst du das Fadenkreuz in der Bildschirmmitte.
+
+![Deutsches NoVR-Hauptmenü mit „Weiter“ und „Neues Spiel starten“](screenshots/novr-menu-de.webp)
+![Blick vom Balkon über City 17 mit dem Fadenkreuz in der Mitte](screenshots/city-17-balcony.webp)
+
+Achte beim Spielen auf die Hinweise in der Bildschirmmitte. An der Winde bestätigt der Text, dass du die Stange gelöst hast. Am Fenster siehst du, wie du springst und dich in der Luft duckst. Die angezeigten Tasten können bei dir anders belegt sein.
+
+![An der Winde erscheint die Bestätigung „Stange der Winde gelöst.“](screenshots/winch-hint.webp)
+![Sprung durchs Fenster mit der Leertaste und gedrückter Strg-Taste in der Luft](screenshots/crouch-jump.webp)
+
 ## AnkerGames-Testversion unter Linux
 
 1. Vollständigen Git-Checkout von codex/develop, Lua 5.1 und einen vertrauenswürdigen [Wrapper](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme) am Tag `alyx-linux-v20` verwenden. Der Paketbau führt den lokalen Wrapper-Helper aus. Für die normale Installation genügt die [Anleitung für Linux v20](https://github.com/benjarogit/ankergames-linux-wrapperfix.ofme/blob/alyx-linux-v20/docs/de/games/half-life-alyx.md).
@@ -80,6 +92,8 @@ Der Hinweis zum Ducken im Sprung zeigt jetzt deine Tasten für Springen und Duck
 2. Die gewünschte Kampagne im Workshop abonnieren, im Original-Launcher `mods` als Branch wählen und Play drücken.
 3. In einem separaten Spielstand über die Konsole mit `addon_list` die Aktivierung prüfen. Für Levitation zum Beispiel `addon_play 01_intro` ausführen. Für die Originalkampagne anschließend wieder `main` wählen.
 
+**Weitere Kampagnen.** Laut [Kompatibilitätsliste des Originalprojekts](https://github.com/HLANoVR/HLA-NoVR/blob/648f17ed775feadc4ac3bbc6d593ae200d2d2213/README.md) sind Resident Alyx: biohazard, GoldenEye Alyx 007 – Dam und Red Dust noch in Entwicklung oder ohne Unterstützung. Ihre Kartennamen stehen im Skript. Im Launcher dieses Forks gibt es dafür keine Startknöpfe. Im Workshop-Zweig des Originalprojekts entfallen außerdem die Stromrätsel.
+
 <details>
 <summary>Levitation startet, aber die Leiter oder das Ventil reagiert nicht</summary>
 
@@ -99,6 +113,16 @@ Wenn du weiterhin festhängst, gib bei [Issue #288](https://github.com/HLANoVR/H
 | [Gegenstand verschwindet im Tutorial](https://www.moddb.com/mods/half-life-alyx-novr#9304486) | Mit aktiven Schwerkrafthandschuhen nahm E im vorbereiteten Labor erst die Pistole und dann das Magazin auf. Die Pistole hatte danach 10 Schuss. Der vollständige Tutorialablauf und das zusätzliche russische Sprachpaket aus [#286](https://github.com/HLANoVR/HLA-NoVR/issues/286) bleiben ungeprüft. |
 | [Launcher – Fehler 5](https://www.moddb.com/mods/half-life-alyx-novr#9170653) | Bei [#48](https://github.com/HLANoVR/HLA-NoVR-Launcher/issues/48) bleibt die Ursache offen. Mit [der Launcher-Korrektur](https://github.com/HLANoVR/HLA-NoVR-Launcher/pull/80) war „Spielen“ nach simulierten Downloadfehlern wieder verfügbar. Bitte melde, ob der Fehler beim Versionscheck oder beim Download auftritt. |
 
+## Taschen und Laden nach dem Tod
+
+Ziele auf den Batteriesockel oder die Heilstation und drücke die Taste zum Ablegen (standardmäßig **X**). Fehlt der passende Gegenstand, bleiben beide Taschen unverändert. Ziele zum normalen Ablegen auf eine freie Stelle.
+
+Beim Tod gibt NoVR beide Angriffstasten frei, bevor es die Tasten zum Laden umbelegt. Im Linux-Test mit der Schnellfeuerwaffe blieb das Magazin nach F9 unverändert, bis erneut geschossen wurde.
+
+## Combine-Suppressor
+
+Der Suppressor kann in der Verarbeitungsanlage wieder schießen. Die Waffenliste enthält jetzt das schwere Maschinengewehr. Die HUD-Symbole des Forks bleiben erhalten. Im isolierten Linux-Test auf der Originalkarte erlitt die Spielfigur aus kurzer Distanz mehrere Treffer. Der Test stellte die Begegnung nach der Liftfahrt nach. Der vollständige Weg und Windows wurden dabei nicht geprüft.
+
 ## Pflege
 
-Geprüfte Fixes unabhängig vom Release-Termin auf `main` übernehmen. codex/upstream per Fast-Forward aus HLANoVR/main aktualisieren und die Änderungen in codex/develop testen. Einzelne allgemeine Fixes vom sauberen Originalstand abzweigen. Wrapper-Konfiguration, Vertriebsdetails und Paketbau bleiben außerhalb der Upstream-PRs. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
+Korrekturen in diesem Fork pflegen. Offene Fehlerberichte und neue Änderungen im Originalprojekt prüfen und passende Commits nach Tests gezielt übernehmen. Keine neuen Pull Requests beim Originalprojekt einreichen. Wrapper-spezifische Anpassungen getrennt halten. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.

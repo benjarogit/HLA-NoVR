@@ -537,12 +537,14 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                     wanted = 5
                 end
                 if wanted then
-                    -- Prefer the matching item, preserving normal priority for other uses.
+                    -- Do not drop an unrelated item into an incompatible socket.
                     local match = GetPocketSlotToUse(slot1ItemId, slot2ItemId, wanted)
-                    if match ~= 0 then
-                        pocketSlotId = match
-                        itemTypeId = wanted
+                    if match == 0 then
+                        SendToConsole("snd_sos_start_soundevent PlayerTeleport.Fail")
+                        return
                     end
+                    pocketSlotId = match
+                    itemTypeId = wanted
                     print("[WristPockets] Tried to insert item.")
                     traceTable.pos = traceTable.pos - (traceTable.pos - player:EyePosition()):Normalized() * 5
                 else
@@ -552,6 +554,7 @@ Convars:RegisterCommand("wristpockets_dropitem", function()
                 end
             end
 
+            local ent
             if itemTypeId == 3 or itemTypeId == 4 or itemTypeId == 5 or itemTypeId == 6 then
                 local entName = Storage:LoadString("pocketslots_slot" .. pocketSlotId .. "_objname")
                 local keepItemInstance = Storage:LoadBoolean("pocketslots_slot" .. pocketSlotId .. "_keepiteminstance")

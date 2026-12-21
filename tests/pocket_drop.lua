@@ -35,15 +35,31 @@ local charger="models/props_combine/health_charger/combine_health_charger_guage.
 local function check(a,b,target,left,right,expected)
     slots.pocketslots_slot1,slots.pocketslots_slot2=a,b
     spawned,surface=nil,target
+    -- A drop must not overwrite another script's entity reference.
+    local previous = {}
+    _G.ent = previous
     callbacks.wristpockets_dropitem()
+    assert(_G.ent == previous, "pocket drop overwrote global ent")
     assert(spawned==expected and slots.pocketslots_slot1==left and slots.pocketslots_slot2==right,
         string.format("slots %d/%d, expected %s, got %s",a,b,tostring(expected),tostring(spawned)))
 end
-check(3,5,battery,0,5,"item_hlvr_prop_battery")
-check(5,3,battery,5,0,"item_hlvr_prop_battery")
-check(3,5,charger,3,0,"item_hlvr_health_station_vial")
-check(5,3,charger,0,3,"item_hlvr_health_station_vial")
-check(3,3,battery,3,0,"item_hlvr_prop_battery")
+-- Check both socket types against every pair of empty or occupied slots.
+-- A duplicate uses the upper slot first. A mismatch consumes nothing.
+local function checkSocket(target, wanted, class)
+    for lower=0,7 do
+        for upper=0,7 do
+            if upper == wanted then
+                check(lower,upper,target,lower,0,class)
+            elseif lower == wanted then
+                check(lower,upper,target,0,upper,class)
+            else
+                check(lower,upper,target,lower,upper,nil)
+            end
+        end
+    end
+end
+checkSocket(battery,3,"item_hlvr_prop_battery")
+checkSocket(charger,5,"item_hlvr_health_station_vial")
 check(3,5,nil,3,0,"item_hlvr_health_station_vial")
 check(3,5,"wall",3,5,nil)
 failSpawn=true
