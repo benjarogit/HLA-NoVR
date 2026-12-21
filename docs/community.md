@@ -28,7 +28,7 @@ Other branches support individual pull requests. Players can ignore them.
 2. Select the launcher language. Choose the Steam game directory if detection fails. Choose `main` for the community build, or `codex/develop` to test pending changes.
 3. Choose Play. Keep a separate copy of the game configuration for tests. The installer skips existing bindings and ignores files outside the mod paths.
 
-The launcher looks for a matching launcher binary and SHA-256 digest in the fork's latest release. Mod downloads use the selected branch. A change to version.lua triggers reinstallation. End-to-end updates require a published release.
+The launcher checks the latest release for its own executable and SHA-256 digest. It checks the selected branch separately for mod updates. A change to `version.lua` triggers a mod download even when there is no new launcher release. Existing `bindings.lua` settings stay in place.
 
 ### What to look for in the game
 
@@ -130,3 +130,5 @@ The Suppressor can fire again in the processing plant. The weapon manifest now i
 ## Maintenance
 
 Maintain fixes in this fork. Review upstream issues and incoming changes, then selectively apply relevant commits after testing. Do not open new upstream pull requests. Keep wrapper-specific changes separate. Verify a fresh install, an upgrade, a map load and a copied save before a packaged release.
+
+After staging changes under `game/`, run `python3 tests/mod_version.py --write` and stage `game/hlvr/scripts/vscripts/version.lua`. CI checks the package identifier against the Git index. Documentation-only changes do not trigger downloads.

@@ -28,7 +28,7 @@ Weitere Branches dienen einzelnen Pull Requests. Du musst sie weder auswählen n
 2. Launchersprache auswählen. Falls die Erkennung fehlschlägt, den Steam-Spielordner wählen. Für die Community-Version `main` auswählen. Auf `codex/develop` liegen zusätzliche Änderungen zur Prüfung.
 3. Play wählen. Für Tests eine separate Kopie der Konfiguration behalten. Das Installationsprogramm überspringt vorhandene Tastenbelegungen und ignoriert Dateien außerhalb der Mod-Pfade.
 
-Der Launcher sucht im neuesten Release des Forks nach der passenden Programmdatei und ihrer SHA-256-Prüfsumme. Die Mod kommt aus dem gewählten Branch. Eine Änderung von version.lua löst die Neuinstallation aus. Der vollständige Update-Test setzt ein veröffentlichtes Release voraus.
+Der Launcher prüft das neueste Release auf eine neue Programmdatei und deren SHA-256-Prüfsumme. Mod-Updates prüft er separat im gewählten Branch. Ändert sich `version.lua`, lädt er die Mod auch ohne neues Launcher-Release herunter. Eigene Belegungen in `bindings.lua` bleiben erhalten.
 
 ### Was du im Spiel siehst
 
@@ -130,3 +130,5 @@ Der Suppressor kann in der Verarbeitungsanlage wieder schießen. Die Waffenliste
 ## Pflege
 
 Korrekturen in diesem Fork pflegen. Offene Fehlerberichte und neue Änderungen im Originalprojekt prüfen und passende Commits nach Tests gezielt übernehmen. Keine neuen Pull Requests beim Originalprojekt einreichen. Wrapper-spezifische Anpassungen getrennt halten. Vor einer Paketfreigabe Neuinstallation, Upgrade, Kartenstart und eine Spielstandkopie prüfen.
+
+Nimm Änderungen unter `game/` zuerst mit `git add` auf. Führe dann `python3 tests/mod_version.py --write` aus und nimm `game/hlvr/scripts/vscripts/version.lua` ebenfalls mit `git add` auf. Die CI prüft die Paketkennung gegen den Git-Index. Reine Dokumentationsänderungen lösen keinen Download aus.
